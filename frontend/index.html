@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go4Database AI Outreach</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=56">
+</head>
+
+<body>
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="login-overlay" style="display: none;">
+        <div class="login-card glass-card">
+            <div class="login-header">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    style="margin: 0 auto 12px auto; display: block;">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#8b5cf6" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <h2>Go4Database</h2>
+                <span>AI Outreach Agent Portal</span>
+            </div>
+            <form id="login-form" onsubmit="event.preventDefault();">
+                <div class="form-group mb-3">
+                    <label for="login-email">Email or Username</label>
+                    <input type="text" id="login-email" class="form-control" placeholder="Enter email or username"
+                        required>
+                </div>
+                <div class="form-group mb-4">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter password"
+                        required>
+                </div>
+                <div id="login-error-msg" class="text-red mb-3"
+                    style="display: none; font-size: 13px; color: #ef4444; text-align: center;">Invalid credentials.
+                </div>
+                <button type="submit" class="btn btn-primary w-100" id="btn-login-submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand-logo">
+                <div class="brand-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-text-row">
+                        <h2>Go4Database</h2>
+                        <span class="instantly-chip">AI</span>
+                    </div>
+                    <span>Outreach Platform</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-section" data-section="dashboard" id="section-dashboard">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                    Analytics
+                </button>
+                <button class="nav-section active" data-section="campaigns" id="section-campaigns">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                    Campaigns
+                </button>
+                <button class="nav-section" data-section="replies" id="section-replies">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Unibox <span class="rc-nav-badge" id="section-badge-replies" style="display:none;">0</span>
+                </button>
+                <button class="nav-section" data-section="mailboxes" id="section-mailboxes">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Email Accounts
+                </button>
+                <button class="nav-section" data-section="customers" id="section-customers">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/><circle cx="9" cy="7" r="4"/></svg>
+                    Customers <span class="rc-nav-badge" id="section-badge-customers" style="display:none;">0</span>
+                </button>
+                <button class="nav-item-logout" id="btn-change-password">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path stroke-linecap="round" d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                    Change password
+                </button>
+                <button class="nav-item-logout" id="btn-logout-sidebar">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Logout
+                </button>
+            </nav>
+
+            <div class="sidebar-status-box">
+                <div class="status-indicator">
+                    <span class="status-dot green animate-pulse"></span>
+                    <span class="status-lbl">Outreach Engine Online</span>
+                </div>
+                <div class="api-key-warning" id="key-warning">
+                    <span class="warning-icon">⚠</span>
+                    <span>No Gemini Key Configured</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="header-title-row">
+                        <h1 id="page-title">Overview</h1>
+                        <span class="instantly-live-pill" id="header-live-pill"><span class="pulse-dot"></span> Live Engine</span>
+                    </div>
+                    <p id="page-subtitle">Outreach performance, automation control, and activity logs.</p>
+                </div>
+                <div class="header-right">
+                    <div class="campaign-controls">
+                        <button class="btn btn-secondary" id="btn-reset-campaign">
+                            Reset Data
+                        </button>
+                        <button class="btn btn-secondary" id="btn-pause-campaign" disabled>
+                            ⏸ Pause
+                        </button>
+                        <button class="btn btn-secondary" id="btn-stop-campaign" disabled title="End this campaign: nothing more is sent and its mailboxes become free">
+                            ⏹ Stop
+                        </button>
+                        <button class="btn btn-secondary" id="btn-start-campaign" disabled>
+                            ⚡ Resume
+                        </button>
+                    </div>
+
+                    <button type="button" class="pulse-pill" id="pulse-pill" title="Tonight's sending - click for details" hidden>
+                        <span class="pulse-dot-live"></span><span id="pulse-text">Checking…</span>
+                    </button>
+                    <button type="button" class="cmdk-trigger" id="cmdk-trigger" title="Search pages, campaigns and actions">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                        <span>Search</span><kbd id="cmdk-kbd">⌘K</kbd>
+                    </button>
+
+                    <button class="btn-theme-toggle" id="btn-theme-toggle" title="Toggle Light / Dark theme" aria-label="Toggle theme">
+                        <svg class="sun-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                        <svg class="moon-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none;"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                    </button>
+
+                    <button class="btn btn-primary btn-instantly-new-campaign" id="btn-header-new-campaign" onclick="document.getElementById('nav-import').click()">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                        New Campaign
+                    </button>
+                </div>
+            </header>
+
+            <!-- Section tabs: the 4 sidebar sections each show their own pages here -->
+            <div class="section-tabs" id="section-tabs" data-current="campaigns">
+                <button class="nav-item" data-tab="customers" data-section="customers" id="nav-customers" style="display:none">Customers</button>
+                <button class="nav-item" data-tab="overview" data-section="dashboard" id="nav-overview">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="9" rx="1" />
+                        <rect x="14" y="3" width="7" height="5" rx="1" />
+                        <rect x="14" y="12" width="7" height="9" rx="1" />
+                        <rect x="3" y="16" width="7" height="5" rx="1" />
+                    </svg>
+                    Overview
+                </button>
+                <button class="nav-item" data-tab="today" data-section="dashboard" id="nav-today">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /><path d="M8 15l2.5 2.5L16 13" />
+                    </svg>
+                    Tonight
+                </button>
+                <button class="nav-item" data-tab="campaign-tracker" data-section="dashboard" id="nav-campaign-tracker">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="9" />
+                        <rect x="14" y="3" width="7" height="5" />
+                        <rect x="14" y="12" width="7" height="9" />
+                        <rect x="3" y="16" width="7" height="5" />
+                    </svg>
+                    Campaign Tracker
+                </button>
+                <button class="nav-item" data-tab="send-report" data-section="dashboard" id="nav-send-report">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M3 3v18h18" /><rect x="7" y="12" width="3" height="6" /><rect x="12" y="8" width="3" height="10" /><rect x="17" y="5" width="3" height="13" />
+                    </svg>
+                    Send Report
+                </button>
+                <button class="nav-item" data-tab="restarts" data-section="dashboard" id="nav-restarts">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" />
+                    </svg>
+                    Restarted
+                </button>
+                <button class="nav-item active" data-tab="sessions" data-section="campaigns" id="nav-sessions">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path
+                            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                    Campaigns
+                </button>
+                <button class="nav-item" data-tab="import" data-section="campaigns" id="nav-import">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+                    </svg>
+                    New Campaign
+                </button>
+                <button class="nav-item" data-tab="leads" data-section="campaigns" id="nav-leads">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    Leads
+                </button>
+                <button class="nav-item" data-tab="lead-lookup" data-section="campaigns" id="nav-lead-lookup">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" />
+                    </svg>
+                    Find a Lead
+                </button>
+                <button class="nav-item" data-tab="email-preview" data-section="campaigns" id="nav-email-preview">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <path d="M22 6l-10 7L2 6" />
+                    </svg>
+                    Email Editor
+                </button>
+                <button class="nav-item" data-tab="verification" data-section="campaigns" id="nav-verification">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <path d="M22 4L12 14.01l-3-3" />
+                    </svg>
+                    Email Verification
+                </button>
+                <button class="nav-item" data-tab="reply-center" data-section="replies" id="nav-reply-center">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                    Replies &amp; Alerts
+                    <span class="rc-nav-badge" id="rc-nav-badge" style="display:none;">0</span>
+                </button>
+                <button class="nav-item" data-tab="replies" data-section="replies" id="nav-replies">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <path d="M22 6l-10 7L2 6" />
+                    </svg>
+                    Replies
+                </button>
+                <button class="nav-item" data-tab="hot-leads" data-section="replies" id="nav-hot-leads">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path
+                            d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 9q3 0 3-4c0 0 5 3 5 8a8 8 0 01-.343 3.657zM9.879 16.121A3 3 0 1012.015 11L11 11.5c-1 1-1.5 2-1.121 4.621z" />
+                    </svg>
+                    Hot Leads
+                </button>
+                <button class="nav-item" data-tab="inbox" data-section="replies" id="nav-inbox">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+                        <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+                    </svg>
+                    Inbox
+                </button>
+                <button class="nav-item" data-tab="hyper-agent" data-section="replies" id="nav-hyper-agent">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path
+                            d="M9.663 17h4.673M12 3v1m6.364.364l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0012 18.75c-.93 0-1.77-.375-2.38-.98l-.548-.547z" />
+                    </svg>
+                    Hyper-Agent
+                </button>
+                <button class="nav-item" data-tab="agent-training" data-section="replies" id="nav-agent-training">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path
+                            d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479L12 21l-6.83-3.943a12.077 12.077 0 01.665-6.479L12 14z" />
+                    </svg>
+                    Agent Training
+                </button>
+                <button class="nav-item" data-tab="mailboxes" data-section="mailboxes" id="nav-mailboxes">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M3 3v18h18" />
+                        <path d="M7 15l4-4 3 3 5-6" />
+                    </svg>
+                    Mailboxes
+                </button>
+                <button class="nav-item" data-tab="mailbox-availability" data-section="mailboxes" id="nav-mailbox-availability">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                    Availability
+                </button>
+                <button class="nav-item" data-tab="spam-monitor" data-section="mailboxes" id="nav-spam-monitor">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" />
+                        <path d="M12 8v5" /><path d="M12 16h.01" />
+                    </svg>
+                    Spam Monitor
+                </button>
+                <button class="nav-item" data-tab="deliverability" data-section="mailboxes" id="nav-deliverability">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                    </svg>
+                    Deliverability
+                </button>
+                <button class="nav-item" data-tab="warmup" data-section="mailboxes" id="nav-warmup">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    Warmup
+                </button>
+                <button class="nav-item" data-tab="settings" data-section="mailboxes" id="nav-settings">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    Settings
+                </button>
+            </div>
+
+            <!-- TAB: SESSIONS -->
+            <section class="tab-pane active" id="tab-sessions">
+                <!-- One line of totals, then one row per campaign (2026-11-10) -->
+                <div class="cl-head">
+                    <div class="cl-totals">
+                        <span><b id="val-total-sessions">0</b> campaigns</span>
+                        <span><b id="val-active-sessions" class="text-green">0</b> running</span>
+                        <span><b id="val-total-ingested-leads">0</b> leads in total</span>
+                    </div>
+                    <span class="cl-hint">Click a campaign to open its leads · "Settings" for its mailboxes, emails and hours</span>
+                </div>
+
+                <div class="sessions-grid" id="sessions-grid">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- TAB: OVERVIEW -->
+            <section class="tab-pane" id="tab-customers">
+                <div id="cu-mail-warning" class="glass-card mb-3" style="display:none;font-size:13px">No system mailbox is set on the email platform yet, so sign-ups skip the email check and customers get no emails (approval, password reset). Use <b>Reset password</b> to copy a link and send it yourself.</div>
+                <div class="cu-tiles" id="cu-tiles"></div>
+                <div class="glass-card mb-3" style="padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                    <div class="mbx-subtabs">
+                        <button class="mbx-subtab active" data-cu="pending" type="button">Waiting for approval <span class="rc-nav-badge" id="cu-pending-count" style="display:none">0</span></button>
+                        <button class="mbx-subtab" data-cu="accounts" type="button">Accounts</button>
+                        <button class="mbx-subtab" data-cu="activity" type="button">Activity</button>
+                        <button class="mbx-subtab" data-cu="pool" type="button">Warmup pool</button>
+                    </div>
+                    <span style="flex:1"></span>
+                    <button class="btn btn-secondary btn-sm" id="cu-refresh" type="button">Refresh</button>
+                </div>
+                <div id="cu-pane-pending"></div>
+                <div id="cu-pane-accounts" style="display:none">
+                    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+                        <input id="cu-q" class="form-control" placeholder="Search name, email, company..." style="max-width:320px" aria-label="Search customers">
+                        <select id="cu-status" class="form-control" style="max-width:220px" aria-label="Status">
+                            <option value="">All statuses</option><option value="active">Active</option><option value="pending">Waiting for approval</option>
+                            <option value="unverified">Email not confirmed</option><option value="suspended">Suspended</option><option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="glass-card" style="padding:0;overflow-x:auto">
+                        <table class="leads-table cu-table"><thead><tr><th>Customer</th><th>Status</th><th>Workspace</th><th>Mailboxes</th><th>Leads</th><th>Sent today / month</th><th>Replies</th><th>Gemini key</th><th>Last login</th><th></th></tr></thead>
+                        <tbody id="cu-body"></tbody></table>
+                    </div>
+                </div>
+                <div id="cu-pane-activity" class="glass-card" style="display:none"></div>
+                <div id="cu-pane-pool" style="display:none"></div>
+            </section>
+
+            <section class="tab-pane" id="tab-overview">
+                <div class="db">
+                    <div class="db-toolbar">
+                        <div class="db-range" id="db-range" role="tablist" aria-label="Time range">
+                            <button type="button" data-days="1">Today</button>
+                            <button type="button" data-days="7" class="active">7 days</button>
+                            <button type="button" data-days="14">14 days</button>
+                            <button type="button" data-days="30">30 days</button>
+                            <button type="button" data-days="0">All time</button>
+                        </div>
+                        <span class="db-updated" id="db-updated"></span>
+                        <button type="button" class="btn btn-sm" id="db-refresh">Refresh</button>
+                    </div>
+
+                    <div class="db-greeting" id="db-greeting" hidden></div>
+                    <div class="db-kpis" id="db-kpis"></div>
+                    <div class="db-insights" id="db-insights" hidden></div>
+
+                    <div class="db-charts">
+                        <div class="db-card db-chart-card">
+                            <div class="db-card-head">
+                                <div><h3>Emails sent</h3><span class="db-card-sub">per sending night (6:30 PM to 6:30 PM IST)</span></div>
+                                <div class="db-legend">
+                                    <span><i style="background:var(--db-s1)"></i>First emails</span>
+                                    <span><i style="background:var(--db-s2)"></i>Follow-ups</span>
+                                </div>
+                            </div>
+                            <div class="db-chart" id="db-chart-sent"></div>
+                        </div>
+                        <div class="db-card db-chart-card">
+                            <div class="db-card-head">
+                                <div><h3>Replies</h3><span class="db-card-sub">people who replied, by night; out-of-office left out</span></div>
+                            </div>
+                            <div class="db-chart" id="db-chart-replies"></div>
+                        </div>
+                    </div>
+
+                    <div class="db-card">
+                        <div class="db-card-head db-table-head">
+                            <h3>Campaigns</h3>
+                            <div class="db-filter" id="db-filter">
+                                <button type="button" data-state="" class="active">All</button>
+                                <button type="button" data-state="running">Running</button>
+                                <button type="button" data-state="paused">Paused</button>
+                                <button type="button" data-state="stopped">Stopped</button>
+                            </div>
+                            <input type="search" class="form-control db-search" id="db-search" placeholder="Search campaigns">
+                            <button type="button" class="btn btn-sm" onclick="document.getElementById('nav-campaign-tracker').click()" title="Every campaign with first emails and each follow-up counted separately">Detailed table</button>
+                        </div>
+                        <div class="db-table-wrap">
+                            <table class="db-table">
+                                <thead><tr>
+                                    <th>Campaign</th><th>Progress</th><th class="num">Sent</th><th class="num">Replied</th>
+                                    <th class="num">Positive</th><th class="num">Bounced</th>
+                                </tr></thead>
+                                <tbody id="db-campaigns"><tr><td colspan="6" class="db-empty">Loading...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- One campaign's replies, opened from the Campaigns table -->
+                    <div class="db-drawer-bg" id="db-drawer-bg" hidden></div>
+                    <aside class="db-drawer" id="db-drawer" hidden aria-labelledby="db-drawer-title">
+                        <div class="db-drawer-head">
+                            <div>
+                                <h3 id="db-drawer-title">Replies</h3>
+                                <div class="db-card-sub" id="db-drawer-sub"></div>
+                            </div>
+                            <button type="button" class="db-drawer-close" id="db-drawer-close" aria-label="Close">&times;</button>
+                        </div>
+                        <div class="db-filter db-drawer-tabs" id="db-drawer-tabs"></div>
+                        <div class="db-drawer-list" id="db-drawer-list"></div>
+                    </aside>
+
+                    <details class="db-more">
+                        <summary>More details for the selected campaign</summary>
+                <!-- Metrics Grid -->
+                <div class="metrics-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+                    <!-- 1. Total Leads -->
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="metric-label">Total Emails</span>
+                            <div class="metric-icon purple">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="metric-value" id="val-total-leads">0</div>
+                        <div class="metric-footer text-muted">Uploaded target list size</div>
+                    </div>
+                    <!-- 2. Sent Emails -->
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="metric-label">Sent Emails</span>
+                            <div class="metric-icon blue">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="metric-value" id="val-total-sent">0</div>
+                        <div class="metric-footer text-muted" id="lbl-send-progress">0% of target sent</div>
+                    </div>
+                    <!-- 3. Replies Detected -->
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="metric-label">Replies Detected</span>
+                            <div class="metric-icon orange">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="metric-value" id="val-total-replies">0</div>
+                        <div class="metric-footer text-muted" id="lbl-reply-rate">0% response rate</div>
+                    </div>
+                    <!-- 4. Junk Mails -->
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="metric-label">Junk Mails</span>
+                            <div class="metric-icon red" style="color: #ef4444; background: #fee2e2;">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M4.93 4.93l14.14 14.14" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="metric-value text-red" id="val-total-junk" style="color: #ef4444;">0</div>
+                        <div class="metric-footer text-muted">Bounced or invalid contacts</div>
+                    </div>
+                    <!-- 5. Not Interested -->
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="metric-label">Not Interested</span>
+                            <div class="metric-icon grey" style="color: #64748b; background: #f1f5f9;">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="metric-value" id="val-total-not-interested" style="color: #64748b;">0</div>
+                        <div class="metric-footer text-muted">Opt-out replies detected</div>
+                    </div>
+                    <!-- 6. Interested (Hot Leads) -->
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="metric-label">Interested (Hot Leads)</span>
+                            <div class="metric-icon green">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="metric-value text-green" id="val-total-interested">0</div>
+                        <div class="metric-footer text-muted" id="lbl-interest-rate">0% conversion rate</div>
+                    </div>
+                </div>
+
+                <!-- Funnel and Control Area -->
+                <div class="overview-layout">
+                    <!-- Conversion Funnel -->
+                    <div class="funnel-container glass-card">
+                        <h3>Outreach Funnel Conversion</h3>
+                        <div class="funnel-chart">
+                            <div class="funnel-stage">
+                                <div class="stage-label">Ingested Leads</div>
+                                <div class="stage-bar-wrapper">
+                                    <div class="stage-bar purple" id="bar-funnel-ingested" style="width: 100%;"></div>
+                                </div>
+                                <div class="stage-count" id="lbl-funnel-ingested">0</div>
+                            </div>
+                            <div class="funnel-stage">
+                                <div class="stage-label">Emails Sent</div>
+                                <div class="stage-bar-wrapper">
+                                    <div class="stage-bar blue" id="bar-funnel-sent" style="width: 0%;"></div>
+                                </div>
+                                <div class="stage-count" id="lbl-funnel-sent">0</div>
+                            </div>
+                            <div class="funnel-stage">
+                                <div class="stage-label">Replies Received</div>
+                                <div class="stage-bar-wrapper">
+                                    <div class="stage-bar orange" id="bar-funnel-replies" style="width: 0%;"></div>
+                                </div>
+                                <div class="stage-count" id="lbl-funnel-replies">0</div>
+                            </div>
+                            <div class="funnel-stage">
+                                <div class="stage-label">Interested prospects</div>
+                                <div class="stage-bar-wrapper">
+                                    <div class="stage-bar green" id="bar-funnel-interested" style="width: 0%;"></div>
+                                </div>
+                                <div class="stage-count" id="lbl-funnel-interested">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Setup Quick Start -->
+                    <div class="quickstart-container glass-card">
+                        <h3>Outreach Automation Panel</h3>
+                        <div class="status-summary-box">
+                            <p>To launch outreach campaign:</p>
+                            <ol class="setup-steps">
+                                <li id="step-key">Configure Gemini API Key in <a href="#" class="tab-link"
+                                        data-target="settings">Settings</a></li>
+                                <li id="step-upload">Upload a CSV or Excel in <a href="#" class="tab-link"
+                                        data-target="import">Import Leads</a></li>
+                                <li id="step-analyze">Run AI analysis to match lists & generate personalized templates
+                                </li>
+                                <li id="step-send">Click <strong>Start Outreach</strong> above!</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent Audit Terminal -->
+                <div class="terminal-container glass-card">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span class="dot-red"></span>
+                            <span class="dot-yellow"></span>
+                            <span class="dot-green"></span>
+                        </div>
+                        <span class="terminal-title">Go4Database Agent Audit Log</span>
+                        <button class="btn btn-mini" id="btn-clear-logs">Clear Logs</button>
+                    </div>
+                    <div class="terminal-body" id="agent-console">
+                        <div class="log-line system">[SYSTEM] Ready. Ingest leads or set API key to begin.</div>
+                    </div>
+                </div>
+                    </details>
+                </div>
+            </section>
+
+            <!-- TAB: IMPORT -->
+            <section class="tab-pane" id="tab-import">
+                <div class="import-layout">
+                    <div class="import-source glass-card">
+                        <h2 class="ip-title">New campaign</h2>
+                        <p class="text-muted ip-sub">Fill in the steps in order, then upload your list in step 5. The campaign is created the moment the file is uploaded.</p>
+
+                        <div class="ip-step">
+                            <div class="ip-step-head"><span class="ip-num">1</span><h3>Campaign</h3></div>
+                            <div class="form-group mb-3">
+                                <label for="import-campaign-name">Name</label>
+                                <input type="text" id="import-campaign-name" class="form-control"
+                                    placeholder="e.g. US medical 9 Nov (leave empty to use the file name)">
+                            </div>
+                            <div class="form-group">
+                                <label for="import-campaign-type">Type</label>
+                                <select id="import-campaign-type" class="form-control">
+                                    <option value="real" selected>Real outreach (each mailbox sends up to its daily limit)</option>
+                                    <option value="warmup">Old warmup (only a few emails per mailbox a day)</option>
+                                </select>
+                                <small class="text-muted block mt-1">Use Real outreach. To warm up new mailboxes, use the Warmup page instead.</small>
+                            </div>
+                        </div>
+
+                        <div class="ip-step">
+                            <div class="ip-step-head"><span class="ip-num">2</span><h3>Emails</h3></div>
+                            <div class="form-group">
+                                <label for="import-content-mode">How the emails are written</label>
+                                <select id="import-content-mode" class="form-control">
+                                    <option value="customized">AI-personalized (Gemini writes each email)</option>
+                                    <option value="intent">Intent-based (AI, from the lead's intent-signal columns)</option>
+                                    <option value="remarks">Remarks-based (from the lead's Remark column)</option>
+                                    <option value="generic">Templates (your templates, no AI cost)</option>
+                                </select>
+                                <details class="ip-more">
+                                    <summary>What do these mean?</summary>
+                                    <ul>
+                                        <li><b>AI-personalized:</b> each email is written for that lead by Gemini.</li>
+                                        <li><b>Intent-based:</b> short emails built from columns like job posts or Reddit signals.</li>
+                                        <li><b>Remarks-based:</b> the file needs a Remark column (or Remarks / Comment / Feedback / Call notes). Leads whose remark says "not interested" are never emailed.</li>
+                                        <li><b>Templates:</b> the templates you tick below, shuffled across leads. No AI, no cost.</li>
+                                    </ul>
+                                </details>
+                            </div>
+                            <div class="form-group mt-3" id="import-template-selector" style="display:none;">
+                                <label>Templates to use</label>
+                                <div class="mb-2 ip-btns">
+                                    <button type="button" class="btn btn-sm" id="import-templates-standard">Standard 10 only</button>
+                                    <button type="button" class="btn btn-sm" id="import-templates-own">My templates only</button>
+                                    <button type="button" class="btn btn-sm" id="import-templates-select-all">All</button>
+                                    <button type="button" class="btn btn-sm" id="import-templates-select-none">None</button>
+                                </div>
+                                <div id="import-template-checkboxes" class="import-sender-checkboxes"></div>
+                                <small class="text-muted block mt-1">Edit or add templates in the panel on the right.</small>
+                            </div>
+                        </div>
+
+                        <div class="ip-step">
+                            <div class="ip-step-head"><span class="ip-num">3</span><h3>Mailboxes</h3>
+                                <span class="ip-count" id="import-sender-count"></span></div>
+                            <div class="ip-copy-row">
+                                <label for="import-senders-copy">Same mailboxes as</label>
+                                <select id="import-senders-copy" class="form-control">
+                                    <option value="">Pick an earlier campaign...</option>
+                                </select>
+                            </div>
+                            <div class="ip-chips" id="import-sender-chips">
+                                <span class="text-muted">Show:</span>
+                                <button type="button" class="ip-chip active" data-q="">All</button>
+                                <button type="button" class="ip-chip" data-q="healthy">Healthy</button>
+                                <button type="button" class="ip-chip" data-q="gmail">Gmail</button>
+                                <button type="button" class="ip-chip" data-q="zoho">Zoho</button>
+                                <button type="button" class="ip-chip" data-q="outlook">Outlook</button>
+                                <button type="button" class="ip-chip" data-q="brevo">Brevo</button>
+                                <button type="button" class="ip-chip" data-q="selected">Selected</button>
+                                <button type="button" class="ip-chip" data-q="bad">Problems</button>
+                            </div>
+                            <div class="ic-search-row">
+                                <input type="search" id="import-sender-search" class="form-control" autocomplete="off"
+                                    placeholder="Search: a domain, name, gmail, zoho, healthy...">
+                            </div>
+                            <div class="mb-2 ip-btns">
+                                <button type="button" class="btn btn-sm" id="import-senders-select-all">Tick all shown</button>
+                                <button type="button" class="btn btn-sm" id="import-senders-select-none">Untick all shown</button>
+                                <button type="button" class="btn btn-sm" id="import-senders-room" title="Every mailbox that can send right now, after what running campaigns are sending (not spam / not working / frozen)">Tick all with room now</button>
+                                <button type="button" class="btn btn-sm" id="import-senders-healthy">Tick only healthy &amp; free</button>
+                            </div>
+                            <div id="import-sender-checkboxes" class="import-sender-checkboxes ip-senders"></div>
+                            <div class="ic-box mt-2">
+                                <div class="ic-info" id="import-capacity-info">Loading mailbox health...</div>
+                                <div class="ic-row mt-2">
+                                    <label class="ic-inline"><input type="checkbox" id="import-cap-limit">
+                                        Import only as many leads as these mailboxes can send in</label>
+                                    <select id="import-capacity-days" class="form-control ic-select">
+                                        <option value="1" selected>1 day</option>
+                                        <option value="2">2 days</option>
+                                        <option value="3">3 days</option>
+                                        <option value="5">5 days</option>
+                                        <option value="7">7 days</option>
+                                    </select>
+                                </div>
+                                <small class="text-muted block mt-1">Extra rows are not imported; they download as a CSV for your next campaign.</small>
+                            </div>
+                        </div>
+
+                        <div class="ip-step">
+                            <div class="ip-step-head"><span class="ip-num">4</span><h3>When to send</h3></div>
+                            <div id="import-schedule-time-fields">
+                                <div class="form-row mb-2" style="display:flex; gap:10px; flex-wrap:wrap;">
+                                    <div class="form-group" style="flex:1; min-width:140px;">
+                                        <label for="import-schedule-from">Every day from</label>
+                                        <input type="time" id="import-schedule-from" class="form-control" value="18:30">
+                                    </div>
+                                    <div class="form-group" style="flex:1; min-width:140px;">
+                                        <label for="import-schedule-to">to</label>
+                                        <input type="time" id="import-schedule-to" class="form-control" value="00:30">
+                                    </div>
+                                    <div class="form-group" style="flex:1.4; min-width:180px;">
+                                        <label for="import-schedule-timezone">Time zone</label>
+                                        <select id="import-schedule-timezone" class="form-control"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="import-schedule-days" class="ip-days">
+                                <label><input type="checkbox" class="schedule-day-cb" value="mon" checked> Mon</label>
+                                <label><input type="checkbox" class="schedule-day-cb" value="tue" checked> Tue</label>
+                                <label><input type="checkbox" class="schedule-day-cb" value="wed" checked> Wed</label>
+                                <label><input type="checkbox" class="schedule-day-cb" value="thu" checked> Thu</label>
+                                <label><input type="checkbox" class="schedule-day-cb" value="fri" checked> Fri</label>
+                                <label><input type="checkbox" class="schedule-day-cb" value="sat" checked> Sat</label>
+                                <label><input type="checkbox" class="schedule-day-cb" value="sun"> Sun</label>
+                            </div>
+                            <label class="ic-inline mt-2">
+                                <input type="checkbox" id="import-schedule-instant">
+                                Send now: any time, every day (no sending hours; untick a day to skip it)
+                            </label>
+                            <div class="form-group mt-3 ip-start">
+                                <label>When should it start?</label>
+                                <div class="ip-start-opts" role="radiogroup">
+                                    <label class="ip-radio"><input type="radio" name="import-start-mode" value="now" checked>
+                                        <span><b>Start now</b><small>Sends during the hours above</small></span></label>
+                                    <label class="ip-radio"><input type="radio" name="import-start-mode" value="reset">
+                                        <span><b id="import-start-reset-label">Tonight at 6:30 PM</b><small>When every mailbox gets its full daily limit</small></span></label>
+                                    <label class="ip-radio"><input type="radio" name="import-start-mode" value="pick">
+                                        <span><b>Pick a date and time</b><small>India time</small></span></label>
+                                </div>
+                                <input type="datetime-local" id="import-start-date" class="form-control mt-2" style="display:none">
+                                <small class="text-muted block mt-1" id="import-start-note">It starts as soon as it's created and sends only inside the hours above.</small>
+                                <div class="ip-summary" id="import-plan-summary"></div>
+                            </div>
+                        </div>
+
+                        <div class="ip-step">
+                            <div class="ip-step-head"><span class="ip-num">5</span><h3>Upload the list and create</h3></div>
+                            <div class="file-dropzone" id="file-dropzone">
+                                <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    viewBox="0 0 24 24">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+                                </svg>
+                                <p class="dropzone-text">Drop a CSV or Excel file here</p>
+                                <span class="dropzone-or">or</span>
+                                <input type="file" id="lead-file-input" accept=".csv,.xlsx,.xls" style="display: none;">
+                                <button class="btn btn-primary"
+                                    onclick="document.getElementById('lead-file-input').click()">Choose file</button>
+                            </div>
+                            <details class="ip-more mt-3">
+                                <summary>Or paste rows from Excel / Google Sheets</summary>
+                                <textarea id="paste-input" class="form-control mt-2" rows="6" placeholder="company_name,person_name,title,email,company_size,industry,location
+Acme Corp,John Doe,CEO,john@acme.com,11-50,SaaS,New York"></textarea>
+                                <button class="btn btn-primary mt-2 w-100" id="btn-paste-import">Create campaign from pasted rows</button>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="import-help glass-card">
+                        <h3>Email Templates</h3>
+                        <p class="text-muted">Used by "Generic" content-mode sessions: create and label as many templates as you want, then pick any subset (1 to all of them) when starting a session. Sends shuffle across only the ones you picked for that session. Each template is a full 4-stage sequence -- an initial pitch plus 3 follow-ups.</p>
+
+                        <button class="btn btn-primary btn-sm mb-3" id="btn-new-template">+ New Template</button>
+
+                        <div id="email-templates-list">
+                            <span class="text-muted">Loading...</span>
+                        </div>
+
+                        <div id="standard-templates-section" style="display:none; margin-top:16px;">
+                            <h4 style="margin:0 0 4px 0; font-size:14px;">Standard emails (ready-made)</h4>
+                            <p class="text-muted" style="font-size:12px; margin:0 0 6px 0;">The 10 built-in Go4Database sequences. Tick them when starting a Generic session, no template needed. "View / copy" opens one in the editor; saving it turns it into your own editable template (the standard one stays unchanged).</p>
+                            <div id="standard-templates-list"></div>
+                        </div>
+
+                        <div id="template-editor" style="display:none; margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.08);">
+                            <h4 id="template-editor-title" style="margin:0 0 10px 0; font-size:14px;">New Template</h4>
+                            <input type="hidden" id="template-editor-id">
+                            <div class="form-group mb-3">
+                                <label for="template-editor-label">Template Label</label>
+                                <input type="text" id="template-editor-label" class="form-control" placeholder="e.g. The Wrong Prospects Approach">
+                            </div>
+                            <fieldset class="tpl-opts">
+                                <legend>Add to every email from this template</legend>
+                                <label class="tpl-opt"><input type="checkbox" id="template-editor-signature">
+                                    <span><b>Signature</b><small>The sending mailbox's name, title and phone at the end. Leave it off if you wrote your own sign-off.</small></span></label>
+                                <label class="tpl-opt"><input type="checkbox" id="template-editor-logo" checked>
+                                    <span><b>Go4Database logo (image)</b><small>The logo picture under the email.</small></span></label>
+                            </fieldset>
+
+                            <details class="template-help" open style="margin-bottom:12px; padding:10px 12px; background:rgba(99,102,241,0.08); border:1px solid rgba(99,102,241,0.25); border-radius:6px; font-size:12.5px; line-height:1.5;">
+                                <summary style="cursor:pointer; font-weight:700;">How to make part of an email change for each person (variables)</summary>
+                                <p style="margin:8px 0 6px 0;">Type a variable name inside curly braces, like <code>{first_name}</code> or <code>{{first_name}}</code> (both styles work), anywhere in the subject or body. When the email is created, it is replaced with that contact's real data from your lead list.</p>
+                                <table style="width:100%; border-collapse:collapse; margin:6px 0;">
+                                    <thead><tr style="text-align:left; opacity:.75;"><th style="padding:3px 6px;">Type this</th><th style="padding:3px 6px;">It becomes</th><th style="padding:3px 6px;">If the lead has none</th></tr></thead>
+                                    <tbody>
+                                        <tr><td style="padding:3px 6px;"><code>{first_name}</code></td><td style="padding:3px 6px;">contact's first name</td><td style="padding:3px 6px;">there</td></tr>
+                                        <tr><td style="padding:3px 6px;"><code>{last_name}</code></td><td style="padding:3px 6px;">contact's last name</td><td style="padding:3px 6px;">(left empty)</td></tr>
+                                        <tr><td style="padding:3px 6px;"><code>{full_name}</code></td><td style="padding:3px 6px;">first and last name</td><td style="padding:3px 6px;">there</td></tr>
+                                        <tr><td style="padding:3px 6px;"><code>{company}</code></td><td style="padding:3px 6px;">company name</td><td style="padding:3px 6px;">your company</td></tr>
+                                        <tr><td style="padding:3px 6px;"><code>{industry}</code></td><td style="padding:3px 6px;">industry</td><td style="padding:3px 6px;">your industry</td></tr>
+                                        <tr><td style="padding:3px 6px;"><code>{title}</code></td><td style="padding:3px 6px;">job title</td><td style="padding:3px 6px;">your role</td></tr>
+                                        <tr><td style="padding:3px 6px;"><code>{location}</code></td><td style="padding:3px 6px;">location</td><td style="padding:3px 6px;">your area</td></tr>
+                                    </tbody>
+                                </table>
+                                <ul style="margin:6px 0 0 16px; padding:0;">
+                                    <li>Capital letters and spaces don't matter: <code>{{First Name}}</code> works too.</li>
+                                    <li>Values come from the columns of the list you upload. If a value shows up as the fallback (like "there"), that column is empty or wasn't mapped for that lead.</li>
+                                    <li><b>Any column of the file you upload works too</b>: <code>{{Requirement}}</code> is filled from that lead's "Requirement" column. If a lead has no value for a variable, that lead isn't emailed (it shows "Template Error") instead of getting the raw <code>{{...}}</code>.</li>
+                                    <li><code>[Sender Name]</code> becomes the sending person's name only, like <b>Sam</b> or <b>Anna</b> (never "Sam from Go4Database"), anywhere in the subject or body.</li>
+                                    <li>The email goes out exactly as you write it. Tick <b>Signature</b> above only if you want the mailbox's name, title and phone added at the end.</li>
+                                </ul>
+                            </details>
+
+                            <div id="template-editor-stages"></div>
+
+                            <div id="template-preview-box" style="display:none; margin-top:10px; padding:10px 12px; background:rgba(255,255,255,0.04); border:1px solid var(--border-color); border-radius:6px; font-size:12.5px; white-space:pre-wrap;"></div>
+
+                            <div style="display:flex; gap:10px; margin-top:12px;">
+                                <button class="btn btn-secondary btn-sm" id="btn-preview-template">Preview with a real lead</button>
+                                <button class="btn btn-primary btn-sm" id="btn-save-template">Save Template</button>
+                                <button class="btn btn-secondary btn-sm" id="btn-cancel-template">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: INBOX (read-only IMAP browsing of a real sender mailbox) -->
+            <section class="tab-pane" id="tab-spam-monitor">
+                <div class="glass-card mb-3">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                        <div>
+                            <h3 style="margin:0">Spam Monitor</h3>
+                            <div class="text-muted" style="font-size:12px">Which sending domains and mailboxes are landing in spam. Domains are re-checked automatically every 6 hours.</div>
+                        </div>
+                        <span style="flex:1"></span>
+                        <span class="text-muted" id="sm-status" style="font-size:12px;"></span>
+                        <button class="btn btn-secondary btn-sm" id="btn-sm-domains" type="button">Check domains</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-sm-mailboxes" type="button" title="Sends one test email per mailbox to a few of your own inboxes and checks Inbox vs Spam (takes a few minutes)">Check mailboxes</button>
+                        <button class="btn btn-primary btn-sm" id="btn-sm-xlsx" type="button">⬇ Download report (.xlsx)</button>
+                    </div>
+                    <div id="sm-summary" style="margin-top:14px"></div>
+                </div>
+                <div class="glass-card mb-3">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+                        <h3 style="margin:0">Domains</h3><span class="text-muted" id="sm-dom-last" style="font-size:12px"></span>
+                        <span style="flex:1"></span>
+                        <select id="sm-dom-filter" class="form-control" style="width:auto;padding:4px 8px;font-size:12px"></select>
+                    </div>
+                    <div style="overflow-x:auto"><table class="leads-table sm-table" id="sm-domains"></table></div>
+                </div>
+                <div class="glass-card mb-3">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+                        <h3 style="margin:0">Mailboxes</h3><span class="text-muted" id="sm-box-last" style="font-size:12px"></span>
+                        <span style="flex:1"></span>
+                        <input id="sm-box-search" class="form-control" placeholder="Search mailbox or domain" style="width:220px;padding:4px 8px;font-size:12px">
+                        <select id="sm-box-filter" class="form-control" style="width:auto;padding:4px 8px;font-size:12px"></select>
+                    </div>
+                    <div style="overflow-x:auto"><table class="leads-table sm-table" id="sm-mailboxes"></table></div>
+                </div>
+            </section>
+
+            <section class="tab-pane" id="tab-mailboxes">
+                <div class="glass-card mb-3">
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <div class="mbx-subtabs">
+                            <button class="mbx-subtab active" data-mbx="boxes" type="button">Mailboxes</button>
+                            <button class="mbx-subtab" data-mbx="tracking" type="button">Tracking</button>
+                        </div>
+                        <span style="flex:1"></span>
+                        <span class="text-muted" id="mbx-testall-status" style="font-size:12px;"></span>
+                        <button class="btn btn-secondary btn-sm" id="btn-mbx-test-all" type="button">Test all mailboxes</button>
+                        <button class="btn btn-secondary btn-sm mbx-danger-btn" id="btn-mbx-remove-domain" type="button">Remove a domain</button>
+                        <a class="btn btn-secondary btn-sm" href="help/mailbox-setup-guide.pdf?v=1" target="_blank" rel="noopener" title="Where to make the app password, Zoho API, Microsoft and relay setup, DNS and errors">📄 Help (PDF)</a>
+                        <button class="btn btn-secondary btn-sm" id="btn-oauth-setup" type="button" title="One-time setup of the Google / Microsoft sign-in apps">Sign-in apps</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-mbx-add" type="button" title="Add a mailbox with an app password or SMTP login">+ Add with password</button>
+                        <button class="btn btn-primary btn-sm" id="btn-connect-google" type="button" title="Sign in with Google: no app password"><svg width="15" height="15" viewBox="0 0 48 48" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Connect Google</button>
+                        <button class="btn btn-primary btn-sm" id="btn-connect-microsoft" type="button" title="Sign in with Microsoft: no app password"><svg width="14" height="14" viewBox="0 0 23 23" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path fill="#f35325" d="M1 1h10v10H1z"/><path fill="#81bc06" d="M12 1h10v10H12z"/><path fill="#05a6f0" d="M1 12h10v10H1z"/><path fill="#ffba08" d="M12 12h10v10H12z"/></svg>Connect Microsoft</button>
+                    </div>
+                </div>
+
+                <div id="oauth-banner" class="glass-card mb-3" role="status" style="display:none;"></div>
+                <div id="mbx-pane-boxes">
+                    <div id="mbx-form-card" class="glass-card mb-3" style="display:none;"></div>
+                    <div class="mbx-bulk" id="mbx-bulk" hidden>
+                        <span id="mbx-bulk-count">0 selected</span>
+                        <button class="btn btn-secondary btn-sm" id="mbx-bulk-clear" type="button">Clear</button>
+                        <button class="btn btn-sm mbx-danger-solid" id="mbx-bulk-remove" type="button">Remove selected</button>
+                    </div>
+                    <div id="mbx-sections"></div>
+                </div>
+
+                <div id="mbx-pane-tracking" style="display:none;">
+                    <div class="glass-card mb-3">
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <h3 style="margin:0;">Tracking report</h3>
+                            <span class="text-muted" style="font-size:12px;">opens, clicks, bounces, spam complaints, unsubscribes and junk, per mailbox / day / campaign</span>
+                            <span style="flex:1"></span>
+                            <select id="tr-days" class="form-control" style="width:auto;">
+                                <option value="1">Today</option><option value="7" selected>Last 7 days</option>
+                                <option value="30">Last 30 days</option><option value="90">Last 90 days</option>
+                            </select>
+                            <select id="tr-group" class="form-control" style="width:auto;">
+                                <option value="mailbox" selected>By mailbox</option>
+                                <option value="day">By day</option>
+                                <option value="campaign">By campaign</option>
+                                <option value="mailbox,day">By mailbox + day</option>
+                                <option value="campaign,mailbox">By campaign + mailbox</option>
+                                <option value="day,campaign,mailbox">By day + campaign + mailbox</option>
+                            </select>
+                            <select id="tr-campaign" class="form-control" style="width:auto;"><option value="">All campaigns</option></select>
+                            <input id="tr-search" class="form-control" placeholder="Filter mailbox / provider / campaign..." style="width:220px;">
+                        </div>
+                        <div class="rc-tiles" id="tr-tiles" style="margin-top:12px;"></div>
+                        <div style="overflow-x:auto;"><table class="leads-table tr-table" id="tr-table"></table></div>
+                        <p class="text-muted" style="font-size:11px;margin:8px 0 0;">Each person is counted once per event and row. <b>Opens and clicks</b> are only reported by relay mailboxes
+                            (Brevo, SendGrid, Mailgun, SMTP2GO, SES); Google / Zoho / Microsoft mailboxes can't track them (shown as –).
+                            <b>Hard bounces</b> = relay bounces + bounce notices found in the inbox + addresses the mail server refused.
+                            <b>Junk</b> = leads now marked Junk / Bounced / Unsubscribed / Wrong contact. Click any number to see who.</p>
+                        <div id="tr-people"></div>
+                    </div>
+                    <div class="glass-card mb-3">
+                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                            <h3 style="margin:0;">Delivery tracking</h3>
+                            <span class="text-muted" id="trk-sync-status" style="font-size:12px;"></span>
+                            <span style="flex:1"></span>
+                            <button class="btn btn-secondary btn-sm" id="btn-trk-sync" type="button">Sync now</button>
+                        </div>
+                        <p class="text-muted" style="margin:6px 0 0;font-size:12px;">Numbers come from each relay's own API.
+                            Hard bounces and rejects mark the lead <b>Bounced</b>; spam complaints and unsubscribes mark it
+                            <b>Unsubscribed</b>. Either way its follow-ups stop. Synced automatically every 10 minutes.</p>
+                        <div id="trk-accounts" style="margin-top:12px;"></div>
+                    </div>
+                    <div class="glass-card">
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <h3 style="margin:0;">Events</h3>
+                            <select id="trk-days" class="form-control" style="width:auto;">
+                                <option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 90 days</option><option value="365">Last 12 months</option>
+                            </select>
+                            <input id="trk-search" class="form-control" placeholder="Search email or subject" style="width:220px;">
+                            <span style="flex:1"></span>
+                            <button class="btn btn-primary btn-sm" id="btn-trk-openers" type="button" title="Everyone who opened in this period - one row per person, with how many times, when, campaign and mailbox">⬇ Download openers</button>
+                            <button class="btn btn-secondary btn-sm" id="btn-trk-download" type="button">Download CSV</button>
+                        </div>
+                        <div class="mbx-chips" id="trk-chips" style="margin-top:10px;"></div>
+                        <div class="leads-table-container" style="margin-top:10px;">
+                            <table class="leads-table">
+                                <thead><tr><th>When (UTC)</th><th>Event</th><th>Email</th><th>Lead / Campaign</th><th>Subject</th><th>Detail</th><th>Mailbox</th></tr></thead>
+                                <tbody id="trk-events-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tab-pane" id="tab-inbox">
+                <div class="import-layout">
+                    <div class="import-source glass-card">
+                        <h3>Inbox</h3>
+                        <p class="text-muted">Browse a sender account's real mailbox directly -- Inbox, Sent and Spam/Junk -- using the credentials already configured for it in Settings. Read-only: nothing here can send, delete, or mark a message as read.</p>
+                        <div class="form-row mb-3" style="display:flex; gap:10px;">
+                            <div class="form-group" style="flex:1;">
+                                <label for="inbox-account-select" style="font-size:12px;">Mailbox</label>
+                                <input type="search" id="inbox-account-search" class="form-control" autocomplete="off"
+                                    placeholder="Find mailbox: name, domain, zoho, gmail, off..." style="margin-bottom:6px;">
+                                <select id="inbox-account-select" class="form-control">
+                                    <option value="">Select a mailbox...</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex:1;">
+                                <label for="inbox-folder-select" style="font-size:12px;">Folder</label>
+                                <select id="inbox-folder-select" class="form-control" disabled>
+                                    <option value="INBOX">Inbox</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="inbox-search-bar">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                            <input type="search" id="inbox-search" placeholder="Search the whole folder: words, from:, to:, subject:, after:2026-10-20, is:unread">
+                            <button type="button" class="btn btn-secondary btn-mini" id="inbox-search-clear" style="display:none;">Clear</button>
+                        </div>
+                        <div class="text-muted" id="inbox-search-hint" style="font-size:11px; margin:-4px 0 8px;">
+                            Press Enter to search. Examples: <code>from:john@acme.com</code> · <code>subject:"sample list"</code> · <code>pricing after:2026-10-20</code> · <code>is:unread</code> · <code>to:anna before:2026-10-15</code>
+                        </div>
+                        <div id="inbox-message-list" class="inbox-message-list">
+                            <div class="text-muted" style="padding:16px 4px; font-size:13px;">Select a mailbox above to load its messages.</div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                            <button class="btn btn-secondary btn-sm" id="inbox-prev-page" disabled>&larr; Previous</button>
+                            <span class="text-muted" id="inbox-page-info" style="font-size:12px;"></span>
+                            <button class="btn btn-secondary btn-sm" id="inbox-next-page" disabled>Next &rarr;</button>
+                        </div>
+                    </div>
+
+                    <div class="import-help glass-card">
+                        <h3>Message</h3>
+                        <div id="inbox-message-detail">
+                            <span class="text-muted">Select a message on the left to read it here.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: EMAIL VERIFICATION (fully independent of the leads/campaigns above) -->
+            <section class="tab-pane" id="tab-verification">
+                <div class="import-layout">
+                    <div class="import-source glass-card">
+                        <h3>Upload a List to Verify</h3>
+                        <p class="text-muted vf-intro">Each address is checked the same way campaigns detect bounces.
+                            It runs on its own and never uses a campaign's sending limit.</p>
+
+                        <div class="form-group mb-4">
+                            <label for="verify-batch-name">List Name (Optional)</label>
+                            <input type="text" id="verify-batch-name" class="form-control"
+                                placeholder="e.g. Q3 Purchased List (defaults to file name or timestamp)">
+                        </div>
+
+                        <div class="file-dropzone" id="verify-file-dropzone">
+                            <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"
+                                viewBox="0 0 24 24">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+                            </svg>
+                            <p class="dropzone-text">Drag & drop a CSV or Excel file of emails here</p>
+                            <span class="dropzone-or">or</span>
+                            <input type="file" id="verify-file-input" accept=".csv,.xlsx,.xls" style="display: none;">
+                            <button class="btn btn-primary"
+                                onclick="document.getElementById('verify-file-input').click()">Browse Files</button>
+                        </div>
+
+                        <div class="import-separator">
+                            <span>OR PASTE A LIST OF EMAILS</span>
+                        </div>
+
+                        <textarea id="verify-paste-input" class="form-control" rows="6"
+                            placeholder="one email per line, or a CSV with an email column
+john@acme.com
+bruce@wayne.co"></textarea>
+
+                        <button class="btn btn-primary mt-3 w-100" id="btn-verify-upload">Upload List</button>
+                    </div>
+
+                    <div class="import-help glass-card">
+                        <h3>How Verification Works</h3>
+                        <p class="text-muted">After uploading, pick which sender mailboxes should do the checking and
+                            how many verification emails each mailbox can send per day, then start the batch.</p>
+                        <ul style="padding-left: 18px; color: var(--color-text-secondary);">
+                            <li>An address is marked <strong>Junk</strong> instantly if the receiving mail server
+                                rejects it outright.</li>
+                            <li>An address that's initially accepted is marked <strong>Valid</strong>, but can still
+                                flip to <strong>Junk</strong> later if a delayed bounce notice comes back.</li>
+                            <li>Runs independently of the campaign send window -- verification can send any time of
+                                day.</li>
+                            <li>Download the cleaned list (everything except Junk) at any point.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="glass-card mt-4">
+                    <h3>Verification Lists</h3>
+                    <div id="verify-batches-list">
+                        <p class="text-muted">No verification lists yet. Upload one above to get started.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: LEADS & ICP MATCHING -->
+            <section class="tab-pane" id="tab-leads">
+                <div class="leads-toolbar glass-card mb-3">
+                    <div class="toolbar-left">
+                        <span class="leads-count" id="lbl-leads-count">0 leads</span>
+                        <input type="search" id="leads-search" class="ld-search" placeholder="Search name, email or company" autocomplete="off">
+                        <select id="leads-status-filter" class="ld-filter" aria-label="Filter by status">
+                            <option value="">All statuses</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-right">
+                        <button class="btn btn-secondary" id="btn-trigger-analysis" title="Match each new lead to a Go4Database offer and write its emails">
+                            ⚙ Run AI matching
+                        </button>
+                        <details class="ld-export">
+                            <summary class="btn btn-secondary">⬇ Export</summary>
+                            <div class="ld-export-menu">
+                                <button type="button" id="btn-export-refined-leads" title="Junk and bounced leads left out">Clean list (no junk)</button>
+                                <button type="button" id="btn-export-all-leads" title="Includes Junk/bounced leads">Everything (incl. junk)</button>
+                                <button type="button" id="btn-export-junk-leads" title="Exactly the leads counted in the Junk Mails card, with the reason">Junk only</button>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="leads-table-container glass-card">
+                    <table class="leads-table" id="leads-table">
+                        <thead>
+                            <tr>
+                                <th>Prospect & Company</th>
+                                <th>Go4Database offer</th>
+                                <th>Why it fits</th>
+                                <th>Score</th>
+                                <th>Status</th>
+                                <th class="actions-col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leads-table-body">
+                            <!-- Populated dynamically -->
+                            <tr class="empty-state-row">
+                                <td colspan="6" class="text-center py-5">
+                                    <div class="empty-state">
+                                        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"
+                                            viewBox="0 0 24 24">
+                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                            <circle cx="9" cy="7" r="4" />
+                                        </svg>
+                                        <h4>No leads loaded yet</h4>
+                                        <p class="text-muted">Import leads via CSV or pastable tables to begin outreach.
+                                        </p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ld-pager" id="leads-pager"></div>
+            </section>
+
+            <!-- TAB: HOT LEADS -->
+            <section class="tab-pane" id="tab-hot-leads">
+                <div class="leads-toolbar glass-card mb-3">
+                    <div class="toolbar-left">
+                        <span class="leads-count" id="lbl-hot-leads-count">0 Hot Leads Detected</span>
+                    </div>
+                    <div class="toolbar-right" style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 13px; color: var(--text-muted);">Assignee:</span>
+                        <select id="hot-leads-assignee-filter" class="form-control form-control-sm"
+                            style="width: auto; background: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">
+                            <option value="all">All Assignees</option>
+                            <option value="unassigned">Unassigned</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="leads-table-container glass-card">
+                    <table class="leads-table" id="hot-leads-table">
+                        <thead>
+                            <tr>
+                                <th>Prospect & Company</th>
+                                <th>Email</th>
+                                <th>Company Website & LinkedIn</th>
+                                <th>Latest Reply Response</th>
+                                <th>Fit Score</th>
+                                <th>Assigned To</th>
+                                <th class="actions-col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hot-leads-table-body">
+                            <!-- Populated dynamically -->
+                            <tr class="empty-state-row">
+                                <td colspan="6" class="text-center py-5">
+                                    <div class="empty-state">
+                                        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"
+                                            viewBox="0 0 24 24">
+                                            <path
+                                                d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 9q3 0 3-4c0 0 5 3 5 8a8 8 0 01-.343 3.657zM9.879 16.121A3 3 0 1012.015 11L11 11.5c-1 1-1.5 2-1.121 4.621z" />
+                                        </svg>
+                                        <h4>No hot leads detected yet</h4>
+                                        <p class="text-muted">Prospects who reply with positive/interested sentiment
+                                            will automatically appear here.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB: REPLIES INBOX -->
+            <section class="tab-pane" id="tab-replies">
+                <div class="leads-toolbar glass-card mb-3">
+                    <div class="toolbar-left">
+                        <span class="leads-count" id="lbl-replies-count">0 Replies Detected</span>
+                    </div>
+                    <div class="toolbar-right" style="display:flex;align-items:center;gap:10px;">
+                        <span class="text-muted" id="lbl-replies-check" style="font-size:12px;"></span>
+                        <button class="btn btn-secondary btn-sm" id="btn-replies-check-now" type="button">Check now</button>
+                    </div>
+                </div>
+
+                <div class="leads-table-container glass-card">
+                    <table class="leads-table" id="replies-table">
+                        <thead>
+                            <tr>
+                                <th>Prospect & Company</th>
+                                <th>From / To</th>
+                                <th>Sentiment Class</th>
+                                <th>Received Email Reply</th>
+                                <th class="actions-col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="replies-table-body">
+                            <!-- Populated dynamically -->
+                            <tr class="empty-state-row">
+                                <td colspan="5" class="text-center py-5">
+                                    <div class="empty-state">
+                                        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"
+                                            viewBox="0 0 24 24">
+                                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                        </svg>
+                                        <h4>No replies detected yet</h4>
+                                        <p class="text-muted">Replies from prospects will automatically appear here as
+                                            they are received.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB: REPLIES & ALERTS (every campaign, every mailbox) -->
+            <section class="tab-pane" id="tab-reply-center">
+                <div class="rc-tiles" id="rc-tiles"></div>
+
+                <details class="rc-tools mb-3" id="rc-tools">
+                    <summary><span class="rc-tools-title">Tools</span>
+                        <span class="rc-tools-sub">Check every campaign for missed replies · Re-check reply intents with AI · Reply delivery test</span></summary>
+                    <div class="rc-tools-body">
+                <div class="glass-card mb-3 rc-check-card">
+                    <div class="rc-check-row">
+                        <div style="flex: 1; min-width: 260px;">
+                            <div class="rc-check-title">Check every campaign</div>
+                            <div class="text-muted" style="font-size: 12px;">Reads every email of the chosen period in every mailbox (Inbox, Spam and All Mail),
+                                for every campaign &mdash; running, paused or stopped &mdash; and switched-off mailboxes too. Any reply or bounce the
+                                agent missed is processed now, exactly like a live one. Nothing is marked as read.</div>
+                        </div>
+                        <div class="rc-check-actions">
+                            <select class="form-control" id="rc-deep-days" style="width: auto;">
+                                <option value="3">Last 3 days</option>
+                                <option value="7">Last 7 days</option>
+                                <option value="14" selected>Last 14 days</option>
+                                <option value="30">Last 30 days</option>
+                            </select>
+                            <button class="btn btn-primary btn-sm" id="rc-deep-btn" type="button">Check every campaign</button>
+                            <button class="btn btn-secondary btn-sm" id="rc-quick-btn" type="button" title="The normal quick check (new mail of the last few days)">Quick check</button>
+                        </div>
+                    </div>
+                    <div class="rc-deep-status" id="rc-deep-status"></div>
+                </div>
+
+                <div class="glass-card mb-3 rc-check-card">
+                    <div class="rc-check-row">
+                        <div style="flex: 1; min-width: 260px;">
+                            <div class="rc-check-title">Re-check reply intents with AI</div>
+                            <div class="text-muted" style="font-size: 12px;">Gemini reads the person's own words in every reply already received
+                                (the quoted email, signature and legal footer are cut off; any language) and says what it really is: Interested, Sample request, Question, Not interested,
+                                Wrong contact or Out of office. Without a working Gemini key the keyword rules decide, and each row says which one did.
+                                You see every change first and choose which to apply. Statuses you set by hand,
+                                and leads already with Sales, are never touched. Nothing is sent.</div>
+                        </div>
+                        <div class="rc-check-actions">
+                            <button class="btn btn-primary btn-sm" id="ir-btn" type="button">Check all replies</button>
+                        </div>
+                    </div>
+                    <div class="rc-deep-status" id="ir-status"></div>
+                </div>
+
+                <div class="glass-card mb-3 rc-check-card">
+                    <div class="rc-check-row">
+                        <div style="flex: 1; min-width: 260px;">
+                            <div class="rc-check-title">Reply delivery test: which mailboxes don't get their replies?</div>
+                            <div class="text-muted" style="font-size: 12px;">Sends one short test email to the inbox where each mailbox's replies land
+                                (its Reply-To inbox for relays), from another working mailbox, then checks the agent can find it.
+                                Takes about 5 minutes. Test emails are filed into the Warmup folder afterwards.</div>
+                        </div>
+                        <div class="rc-check-actions">
+                            <button class="btn btn-primary btn-sm" id="rt-btn" type="button">Test every mailbox</button>
+                        </div>
+                    </div>
+                    <div id="rt-status" class="rc-deep-status"></div>
+                    <div id="rt-result"></div>
+                </div>
+
+                    </div>
+                </details>
+
+                <div class="leads-toolbar glass-card mb-3 rc-toolbar">
+                    <select class="form-control" id="rc-kind">
+                        <option value="replies" selected>Replies + auto-replies</option>
+                        <option value="reply">Real replies only</option>
+                        <option value="auto_reply">Auto-replies / out of office</option>
+                        <option value="bounce">Bounces</option>
+                        <option value="">Everything</option>
+                    </select>
+                    <select class="form-control" id="rc-campaign"><option value="">All campaigns</option></select>
+                    <select class="form-control" id="rc-days">
+                        <option value="0" selected>Any time</option>
+                        <option value="1">Last 24 hours</option>
+                        <option value="7">Last 7 days</option>
+                        <option value="30">Last 30 days</option>
+                    </select>
+                    <input class="form-control" id="rc-search" placeholder="Search name, email, company, text..." style="min-width: 200px; flex: 1;">
+                    <label class="rc-check-label"><input type="checkbox" id="rc-unseen"> Only new</label>
+                    <button class="btn btn-secondary btn-sm" id="rc-mark-all" type="button">Mark all as read</button>
+                    <button class="btn btn-secondary btn-sm" id="rc-desktop" type="button">Enable desktop alerts</button>
+                </div>
+
+                <div class="leads-table-container glass-card">
+                    <div class="text-muted" id="rc-count" style="font-size: 12px; margin-bottom: 8px;"></div>
+                    <div style="overflow-x: auto;">
+                        <table class="leads-table rc-table">
+                            <thead><tr>
+                                <th>Received</th><th>Lead</th><th>Campaign</th><th>Mailbox</th><th>Type &amp; status</th><th>Message</th><th></th>
+                            </tr></thead>
+                            <tbody id="rc-tbody"><tr><td colspan="7" class="text-muted">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: AGENT TRAINING & PIPELINE -->
+            <section class="tab-pane" id="tab-agent-training">
+                <!-- General Solution: this solution's own agent (shown only in solution mode) -->
+                <div class="glass-card mb-4" id="solution-profile-card" style="display:none;">
+                    <h3 style="font-family: var(--font-heading); font-size: 15px; font-weight: 700; margin-bottom: 4px;">Agent &amp; intents</h3>
+                    <p class="text-muted mb-4">Describe this solution's agent. The AI reads this for every reply it receives: to decide
+                        which stage the reply is (your stage names below), and to write the answer in your words.</p>
+                    <div class="form-row">
+                        <div class="form-group col" style="flex:1;"><label for="sp-agent-name">Agent name / who replies</label>
+                            <input id="sp-agent-name" class="form-control" placeholder="e.g. Riya from GuestPostHub"></div>
+                        <div class="form-group col" style="flex:2;"><label for="sp-goal">Goal of the conversation</label>
+                            <input id="sp-goal" class="form-control" placeholder="e.g. agree a topic and receive the guest article"></div>
+                    </div>
+                    <div class="form-group"><label for="sp-offer">What we offer (the AI may only use this to answer questions)</label>
+                        <textarea id="sp-offer" class="form-control" rows="4" placeholder="Who you are, what you offer, prices policy, anything a reply may need"></textarea></div>
+                    <div class="form-group"><label for="sp-persona">How to write (tone, length, rules)</label>
+                        <textarea id="sp-persona" class="form-control" rows="3"></textarea></div>
+                    <h4 style="font-size: 13px; font-weight: 700; margin: 14px 0 6px;">Reply detection: your 3 positive stages</h4>
+                    <p class="text-muted" style="font-size: 11px; margin-bottom: 10px;">Name each stage the way your team talks about it, and say when a reply belongs to it.</p>
+                    <div class="form-row">
+                        <div class="form-group col" style="flex:1;"><label for="sp-label-mql">Stage 1 name</label><input id="sp-label-mql" class="form-control"></div>
+                        <div class="form-group col" style="flex:3;"><label for="sp-rule-mql">When is a reply stage 1?</label><input id="sp-rule-mql" class="form-control"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col" style="flex:1;"><label for="sp-label-sql">Stage 2 name</label><input id="sp-label-sql" class="form-control"></div>
+                        <div class="form-group col" style="flex:3;"><label for="sp-rule-sql">When is a reply stage 2?</label><input id="sp-rule-sql" class="form-control"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col" style="flex:1;"><label for="sp-label-sample">Stage 3 name</label><input id="sp-label-sample" class="form-control"></div>
+                        <div class="form-group col" style="flex:3;"><label for="sp-rule-sample">When is a reply stage 3?</label><input id="sp-rule-sample" class="form-control"></div>
+                    </div>
+                    <div class="form-group"><label for="sp-not-interested">When is a reply "not interested"? (optional)</label>
+                        <input id="sp-not-interested" class="form-control" placeholder="e.g. they say they don't accept guest posts"></div>
+                    <div class="form-group"><label for="sp-escalation">Hand to a person when (one per line)</label>
+                        <textarea id="sp-escalation" class="form-control" rows="3" placeholder="- They ask about payment terms&#10;- They ask for a contract"></textarea></div>
+                    <button class="btn btn-primary" id="sp-save-btn">Save agent</button>
+                    <span id="sp-save-status" class="text-muted" style="margin-left:10px; font-size:12px;"></span>
+                </div>
+
+                <!-- Training Prompts Editor -->
+                <div class="glass-card mb-4" id="sdr-training-card">
+                    <h3
+                        style="font-family: var(--font-heading); font-size: 15px; font-weight: 700; margin-bottom: 4px;">
+                        SDR Conversation Stage Training Guidelines</h3>
+                    <p class="text-muted mb-4">Modify the prompt instructions for transitions between SDR stages. The AI
+                        agent will dynamically follow these rules when classifying replies and drafting responses.</p>
+
+                    <!-- Global SDR Persona Prompt Editor -->
+                    <div
+                        style="margin-bottom: 24px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px;">
+                        <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">Global SDR Persona Prompt
+                            Override</h4>
+                        <p class="text-muted" style="font-size: 11px; margin-top: -4px; margin-bottom: 10px;">Define the
+                            core Sales Development Representative (SDR) persona, objectives, conversation rules, and
+                            qualification flow. Leave empty to use system defaults.</p>
+                        <textarea id="train-sdr-persona" class="form-control" rows="12"
+                            placeholder="You are an expert Sales Development Representative (SDR)..."></textarea>
+                    </div>
+
+                    <div class="training-grid">
+                        <!-- Customer to MQL -->
+                        <div class="training-card">
+                            <h4>
+                                <span
+                                    style="background: #e0e7ff; color: #4338ca; padding: 4px 8px; border-radius: 4px; font-size: 11px;">Stage
+                                    1</span>
+                                Customer to MQL Transition
+                            </h4>
+                            <p class="text-muted" style="font-size: 11px; margin-top: -4px;">Define rules for initial
+                                interest detection and exploratory responses.</p>
+                            <textarea id="train-customer-to-mql" class="form-control"
+                                placeholder="Enter Stage 1 guidelines..."></textarea>
+                        </div>
+
+                        <!-- MQL to SQL -->
+                        <div class="training-card">
+                            <h4>
+                                <span
+                                    style="background: #d1fae5; color: #065f46; padding: 4px 8px; border-radius: 4px; font-size: 11px;">Stage
+                                    2</span>
+                                MQL to SQL Transition
+                            </h4>
+                            <p class="text-muted" style="font-size: 11px; margin-top: -4px;">Define rules to discover
+                                pain points, qualify fit, and schedule meetings.</p>
+                            <textarea id="train-mql-to-sql" class="form-control"
+                                placeholder="Enter Stage 2 guidelines..."></textarea>
+                        </div>
+
+                        <!-- SQL to Sample Approval -->
+                        <div class="training-card">
+                            <h4>
+                                <span
+                                    style="background: #fae8ff; color: #86198f; padding: 4px 8px; border-radius: 4px; font-size: 11px;">Stage
+                                    3</span>
+                                SQL to Sample Approval
+                            </h4>
+                            <p class="text-muted" style="font-size: 11px; margin-top: -4px;">Define rules to handle data
+                                sample requests and prepare samples for review.</p>
+                            <textarea id="train-sql-to-sample-approval" class="form-control"
+                                placeholder="Enter Stage 3 guidelines..."></textarea>
+                        </div>
+                    </div>
+
+                    <div style="text-align: right;">
+                        <button class="btn btn-primary" id="btn-save-training">Save Training Guidelines</button>
+                    </div>
+                </div>
+
+                <!-- Live Kanban Pipeline Board -->
+                <div class="glass-card">
+                    <h3
+                        style="font-family: var(--font-heading); font-size: 15px; font-weight: 700; margin-bottom: 4px;">
+                        SDR Conversation Stages Pipeline</h3>
+                    <p class="text-muted mb-4">View your leads moving through the SDR pipeline stages in real time.
+                        Click any card to review or customize follow-ups.</p>
+
+                    <div class="pipeline-board">
+                        <!-- Customer (New / In Sequence) -->
+                        <div class="pipeline-column" id="pipe-col-customer">
+                            <div class="pipeline-column-header">
+                                <h4>New / Customer</h4>
+                                <span class="pipeline-column-count" id="pipe-count-customer">0</span>
+                            </div>
+                            <div class="pipeline-leads-list" id="pipe-list-customer">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- MQL (Nurturing) -->
+                        <div class="pipeline-column" id="pipe-col-mql">
+                            <div class="pipeline-column-header">
+                                <h4>MQL (Nurturing)</h4>
+                                <span class="pipeline-column-count" id="pipe-count-mql">0</span>
+                            </div>
+                            <div class="pipeline-leads-list" id="pipe-list-mql">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- SQL (Hot Lead) -->
+                        <div class="pipeline-column" id="pipe-col-sql">
+                            <div class="pipeline-column-header">
+                                <h4>SQL (Hot Lead)</h4>
+                                <span class="pipeline-column-count" id="pipe-count-sql">0</span>
+                            </div>
+                            <div class="pipeline-leads-list" id="pipe-list-sql">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Sample Approval -->
+                        <div class="pipeline-column" id="pipe-col-sample-approval">
+                            <div class="pipeline-column-header">
+                                <h4>Sample Approval</h4>
+                                <span class="pipeline-column-count" id="pipe-count-sample-approval">0</span>
+                            </div>
+                            <div class="pipeline-leads-list" id="pipe-list-sample-approval">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: EMAIL PREVIEW & EDITOR -->
+            <section class="tab-pane" id="tab-email-preview">
+                <div class="email-preview-layout">
+                    <!-- Left: Lead Selector -->
+                    <div class="lead-selector-panel glass-card">
+                        <h3>Outreach Queue</h3>
+                        <div class="queue-search">
+                            <input type="text" id="queue-search-input" class="form-control form-control-sm"
+                                placeholder="Search leads...">
+                        </div>
+                        <ul class="queue-lead-list" id="queue-lead-list">
+                            <!-- Populated dynamically -->
+                            <li class="empty-state text-muted text-center py-4">No leads available</li>
+                        </ul>
+                    </div>
+
+                    <!-- Right: Editor & Previewer -->
+                    <div class="email-editor-panel glass-card" id="email-editor-workspace" style="display:none;">
+                        <div class="editor-header-bar">
+                            <div class="prospect-summary">
+                                <h3 id="edit-prospect-name">John Doe</h3>
+                                <span id="edit-prospect-meta">CEO at Acme Corp • SaaS • Size: 11-50</span>
+                            </div>
+                            <div class="matched-pill-indicator" id="edit-matched-offer">
+                                VC-backed Startups List
+                            </div>
+                            <span id="edit-personalization-source-badge"></span>
+                        </div>
+
+                        <!-- Analysis Details Accordion -->
+                        <div class="analysis-summary-accordion">
+                            <div class="accordion-header" id="btn-toggle-accordion">
+                                <strong>💡 Target Segment Angle & Pain Point</strong>
+                                <span class="accordion-arrow">▼</span>
+                            </div>
+                            <div class="accordion-content" id="analysis-accordion-content">
+                                <div class="analysis-grid">
+                                    <div class="analysis-item">
+                                        <label>ICP Classification</label>
+                                        <p id="an-icp-fit">B2B SaaS Provider</p>
+                                    </div>
+                                    <div class="analysis-item">
+                                        <label>Target Department</label>
+                                        <p id="an-branch">Sales & Growth</p>
+                                    </div>
+                                    <div class="analysis-item">
+                                        <label>Identified Pain Point</label>
+                                        <p id="an-pain-point">Struggling to source tech decision makers</p>
+                                    </div>
+                                    <div class="analysis-item">
+                                        <label>Data Enrichment Use-Case</label>
+                                        <p id="an-usecase">Enrich outbound pipeline with verified direct dials.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Email Sequence Tabs -->
+                        <div class="sequence-tabs">
+                            <button class="seq-tab active" data-seq="initial_pitch" id="tab-seq-pitch">Email 1: Pitch</button>
+                            <button class="seq-tab" data-seq="follow_up_1" id="tab-seq-fu1">Email 2: Follow-up 1</button>
+                            <button class="seq-tab" data-seq="follow_up_2" id="tab-seq-fu2">Email 3: Follow-up 2</button>
+                            <button class="seq-tab" data-seq="follow_up_3" id="tab-seq-fu3">Email 4: Follow-up 3</button>
+                            <button class="seq-tab nurture-badge" data-seq="reply_nurture" id="tab-seq-nurture" style="display:none;">Email 5: Nurture</button>
+                        </div>
+
+                        <!-- Draft Editor -->
+                        <div class="email-draft-box">
+                            <div class="form-group mb-3">
+                                <label for="draft-subject">Subject</label>
+                                <input type="text" id="draft-subject" class="form-control" value="">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="draft-body">Body</label>
+                                <textarea id="draft-body" class="form-control" rows="12"></textarea>
+                            </div>
+                            <div class="editor-footer">
+                                <span class="variables-hint text-muted">Use standard tags: <code>[Sender Name]</code>
+                                    will fill from Settings automatically.</span>
+                                <button class="btn btn-primary" id="btn-save-draft">Save Draft Changes</button>
+                            </div>
+                        </div>
+
+
+                        <!-- Interactive Simulator Section: folded away, it's a testing tool -->
+                        <details class="ed-sim">
+                            <summary>
+                                <span class="ed-sim-title">Test a reply</span>
+                                <span class="ed-sim-sub">Pretend this lead replied and see what the agent does. Nothing is sent to the lead.</span>
+                            </summary>
+                            <div class="sandbox-body">
+                                <div class="sandbox-controls">
+                                    <button class="btn btn-secondary btn-sm" id="btn-sim-interested">👍 Interested</button>
+                                    <button class="btn btn-secondary btn-sm" id="btn-sim-uninterested">👎 Not interested</button>
+                                    <button class="btn btn-secondary btn-sm" id="btn-sim-ooo">✈ Out of office</button>
+                                    <button class="btn btn-secondary btn-sm" id="btn-sim-wrong">👤 Wrong contact</button>
+                                </div>
+                                <div class="sandbox-custom-reply">
+                                    <input type="text" id="sim-custom-reply-text" class="form-control form-control-sm"
+                                        placeholder="Or type a reply of your own...">
+                                    <button class="btn btn-secondary btn-sm" id="btn-sim-custom-reply">Test this reply</button>
+                                </div>
+                            </div>
+                        </details>
+
+                    </div>
+
+                    <div class="email-editor-panel glass-card text-center py-5" id="email-editor-empty-state">
+                        <div class="empty-state py-5">
+                            <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"
+                                viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <path d="M22 6l-10 7L2 6" />
+                            </svg>
+                            <h4>No Lead Selected</h4>
+                            <p class="text-muted">Select a lead from the outreach queue on the left to preview or
+                                customize their emails.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: HYPER-AGENT -->
+            <section class="tab-pane" id="tab-hyper-agent">
+                <div class="hyper-layout">
+                    <!-- Left: Hot Queue -->
+                    <div class="hyper-queue-panel glass-card">
+                        <h3>Hot Queue</h3>
+                        <div class="queue-search">
+                            <input type="text" id="hyper-queue-search-input" class="form-control form-control-sm"
+                                placeholder="Search hot leads...">
+                        </div>
+                        <ul class="queue-lead-list" id="hyper-queue-lead-list">
+                            <!-- Populated dynamically -->
+                            <li class="empty-state text-muted text-center py-4">No hot leads available</li>
+                        </ul>
+                    </div>
+
+                    <!-- Right: Hyper-Workspace -->
+                    <div class="hyper-workspace-panel glass-card" id="hyper-workspace" style="display:none;">
+                        <!-- Profile Header -->
+                        <div class="editor-header-bar">
+                            <div class="prospect-summary">
+                                <h3 id="hyper-prospect-name">John Doe</h3>
+                                <span id="hyper-prospect-meta">CEO at Acme Corp • SaaS</span>
+                            </div>
+                            <div class="matched-pill-indicator status-pill" id="hyper-prospect-status-badge">
+                                SQL
+                            </div>
+                        </div>
+
+                        <!-- Live Stage Status Card -->
+                        <div class="stage-status-card"
+                            style="background: rgba(255, 255, 255, 0.05); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px;">
+                            <div>
+                                <label
+                                    style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); display: block; margin-bottom: 4px;">SDR
+                                    Stage</label>
+                                <span id="hyper-stage-value"
+                                    style="font-weight: 700; font-size: 14px; color: var(--primary-color);">Sample
+                                    Approval</span>
+                            </div>
+                            <div>
+                                <label
+                                    style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); display: block; margin-bottom: 4px;">Qual.
+                                    Score</label>
+                                <span id="hyper-score-value"
+                                    style="font-weight: 700; font-size: 14px; color: var(--text-main);">85</span>
+                            </div>
+                            <div>
+                                <label
+                                    style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); display: block; margin-bottom: 4px;">Buying
+                                    Intent</label>
+                                <span id="hyper-intent-value"
+                                    style="font-weight: 700; font-size: 14px; color: var(--text-main);">High</span>
+                            </div>
+                            <div style="grid-column: span 2;">
+                                <label
+                                    style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); display: block; margin-bottom: 4px;">Detected
+                                    Pain Points</label>
+                                <span id="hyper-pain-points-value"
+                                    style="font-size: 13px; color: var(--text-main);">Needs custom database
+                                    sample</span>
+                            </div>
+                            <div style="grid-column: span 2;">
+                                <label
+                                    style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); display: block; margin-bottom: 4px;">Suggested
+                                    Next Action</label>
+                                <span id="hyper-next-action-value"
+                                    style="font-style: italic; font-size: 13px; color: #10b981;">Prepare and send custom
+                                    sample list.</span>
+                            </div>
+                        </div>
+
+                        <!-- Prospect-Specific Guidelines Override -->
+                        <div class="custom-instructions-editor-box" style="margin-top: 8px;">
+                            <h4>
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24" style="vertical-align: middle; margin-right: 6px;">
+                                    <path
+                                        d="M9.813 15.904L9 21l5-2.096M9.813 15.904a4 4 0 105.62-5.62M9.813 15.904L13.9 11.8M15.433 10.284l1.39-1.39a3 3 0 00-4.242-4.242l-1.39 1.39m4.242 4.242L11.2 14.5" />
+                                </svg>
+                                Prospect-Specific Guidelines Override
+                            </h4>
+                            <p class="text-muted" style="font-size: 11px; margin-top: -4px;">Provide custom rules for
+                                subsequent AI follow-ups specifically for this prospect's conversation.</p>
+                            <textarea id="hyper-custom-instructions-text" class="form-control" rows="3"
+                                placeholder="e.g. Focus on direct dial verification. Emphasize real estate CRM integrations."></textarea>
+                            <div style="text-align: right; margin-top: 6px;">
+                                <button class="btn btn-primary btn-sm" id="btn-save-hyper-instructions">Save
+                                    Personalized Instructions</button>
+                            </div>
+                        </div>
+
+                        <!-- Latest Conversation History & Nurture Draft Editor -->
+                        <div class="nurture-editor-box"
+                            style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+                            <div>
+                                <h4>💬 Latest Received Reply</h4>
+                                <div id="hyper-latest-incoming-reply"
+                                    style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); padding: 12px; border-radius: 6px; font-size: 13px; max-height: 150px; overflow-y: auto; color: var(--text-main); white-space: pre-wrap;">
+                                    No reply received yet.
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4>✍ Draft Nurture Response</h4>
+                                <div class="form-group mb-2">
+                                    <label for="hyper-draft-subject"
+                                        style="font-size: 12px; color: var(--text-muted);">Subject</label>
+                                    <input type="text" id="hyper-draft-subject" class="form-control form-control-sm">
+                                </div>
+                                <div class="form-group mb-2">
+                                    <label for="hyper-draft-body"
+                                        style="font-size: 12px; color: var(--text-muted);">Body</label>
+                                    <textarea id="hyper-draft-body" class="form-control form-control-sm"
+                                        rows="8"></textarea>
+                                </div>
+                                <div style="text-align: right;">
+                                    <button class="btn btn-primary btn-sm" id="btn-save-hyper-draft">Save Nurture
+                                        Draft</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sequence Simulator -->
+                        <div class="simulation-sandbox"
+                            style="margin-top: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
+                            <div class="sandbox-header">
+                                <h4>📬 Sequence Simulator Sandbox (Prospect Reply Simulation)</h4>
+                                <p class="text-muted" style="font-size: 11px;">Simulate customer response to verify
+                                    agent guidelines behavior.</p>
+                            </div>
+                            <div class="sandbox-body">
+                                <div class="sandbox-controls"
+                                    style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                                    <button class="btn btn-secondary btn-sm" id="hyper-btn-sim-interested">👍 Simulate
+                                        "Interested" Reply</button>
+                                    <button class="btn btn-secondary btn-sm" id="hyper-btn-sim-uninterested">👎 Simulate
+                                        "Not Interested" Reply</button>
+                                    <button class="btn btn-secondary btn-sm" id="hyper-btn-sim-ooo">✈ Simulate "Out of
+                                        Office"</button>
+                                    <button class="btn btn-secondary btn-sm" id="hyper-btn-sim-wrong">👤 Simulate "Wrong
+                                        Contact"</button>
+                                </div>
+                                <div class="sandbox-custom-reply" style="display: flex; gap: 8px;">
+                                    <input type="text" id="hyper-sim-custom-reply-text"
+                                        class="form-control form-control-sm"
+                                        placeholder="Or type a custom reply here...">
+                                    <button class="btn btn-secondary btn-sm" id="hyper-btn-sim-custom-reply">Inject
+                                        Custom Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="hyper-workspace-panel glass-card text-center py-5" id="hyper-workspace-empty-state">
+                        <div class="empty-state py-5">
+                            <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"
+                                viewBox="0 0 24 24">
+                                <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                            <h4>No Hot Lead Selected</h4>
+                            <p class="text-muted">Select a lead from the hot queue on the left to manage their
+                                guidelines and nurture drafts.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: DELIVERABILITY -->
+            <section class="tab-pane" id="tab-deliverability">
+                <div class="glass-card">
+                    <h3>Seed Inboxes</h3>
+                    <p class="text-muted mb-3">
+                        Add test mailboxes you control (Gmail, Outlook, Yahoo, etc.) with IMAP access. These are used to check whether a real test send lands in the Inbox or Spam/Junk folder for that provider &mdash; this does NOT tell you where any individual real lead's email landed, only where it lands for these specific seed providers in general.
+                    </p>
+                    <div id="seed-accounts-list" class="seed-accounts-list mb-3"></div>
+                    <button class="btn btn-secondary" id="btn-add-seed-account" type="button">+ Add Seed Inbox</button>
+                    <button class="btn btn-primary" id="btn-save-seed-accounts" type="button" style="margin-left: 8px;">Save Seed Inboxes</button>
+                </div>
+
+                <div class="glass-card mt-3">
+                    <h3>Send a Deliverability Test</h3>
+                    <div class="form-group mb-2">
+                        <label for="deliverability-test-subject">Subject</label>
+                        <input type="text" id="deliverability-test-subject" class="form-control" value="Quick question">
+                    </div>
+                    <div class="form-group mb-2">
+                        <label for="deliverability-test-body">Body</label>
+                        <textarea id="deliverability-test-body" class="form-control" rows="3">Hi, just checking in - do you have a few minutes this week to connect?</textarea>
+                    </div>
+                    <button class="btn btn-primary" id="btn-run-deliverability-test" type="button">Send Test to All Seed Inboxes</button>
+                </div>
+
+                <div class="glass-card mt-3">
+                    <h3>Test History</h3>
+                    <div id="deliverability-tests-list"></div>
+                </div>
+            </section>
+
+            <!-- TAB: CAMPAIGN TRACKER -->
+            <section class="tab-pane" id="tab-campaign-tracker">
+                <button type="button" class="db-linkbtn db-back" onclick="document.getElementById('nav-overview').click()">&larr; Back to Overview</button>
+                <div class="leads-table-container glass-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <h3 style="font-family: var(--font-heading); font-size: 14px; font-weight: 700; color: var(--text-main); margin: 0;">
+                            All Campaigns
+                        </h3>
+                        <button class="btn btn-secondary" id="btn-refresh-campaign-tracker" style="padding: 6px 12px; font-size: 12px;">Refresh</button>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="leads-table" id="campaign-tracker-table">
+                            <thead>
+                                <tr>
+                                    <th>Campaign</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Total Leads</th>
+                                    <th>Initial Sent</th>
+                                    <th>Follow-up 1</th>
+                                    <th>Follow-up 2</th>
+                                    <th>Follow-up 3</th>
+                                    <th>Junk</th>
+                                    <th>Replies</th>
+                                    <th>Interested</th>
+                                    <th>Not Interested</th>
+                                    <th>Still Pending</th>
+                                    <th>Finished?</th>
+                                    <th>Report</th>
+                                </tr>
+                            </thead>
+                            <tbody id="campaign-tracker-tbody">
+                                <tr><td colspan="15" class="text-muted">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: TODAY (what every campaign will send today) -->
+            <section class="tab-pane" id="tab-today">
+                <div class="db">
+                    <div class="db-toolbar">
+                        <div id="td-now" class="td-now"></div>
+                        <button class="btn btn-sm" id="td-refresh" type="button" style="margin-left:auto">Refresh</button>
+                    </div>
+                    <div id="td-alert"></div>
+                    <div class="db-card td-budget" id="td-budget" aria-live="polite"></div>
+                    <div class="db-kpis" id="td-tiles"></div>
+                    <div class="db-card">
+                        <div class="db-card-head"><div><h3>What each campaign sends tonight</h3>
+                            <span class="db-card-sub">Click a campaign to see its mailboxes and the follow-ups coming up.</span></div></div>
+                        <div class="db-table-wrap"><table class="db-table td-table" id="td-table"></table></div>
+                        <p class="db-muted" style="margin:12px 0 0;">A follow-up is due once its wait has passed since the previous email
+                            (<span id="td-delays"></span>). First emails need the lead approved unless Auto mode is on, a campaign only sends inside
+                            its own hours and days, and a mailbox stops at its daily limit.</p>
+                    </div>
+                    <div class="db-card">
+                        <div class="db-card-head"><div><h3>Mailboxes today</h3>
+                            <span class="db-card-sub">What each mailbox can still send, how much of it the running campaigns will use, and what is free for a new campaign.</span></div>
+                            <div class="td-mb-tools">
+                                <input type="search" id="td-mb-q" class="form-control" placeholder="Search mailbox, provider, campaign" aria-label="Search mailboxes">
+                                <label class="td-mb-only"><input type="checkbox" id="td-mb-free"> Only with free room</label>
+                            </div></div>
+                        <div class="db-table-wrap"><table class="db-table td-table" id="td-mailboxes"></table></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: RESTARTED (how each campaign restart is doing) -->
+            <section class="tab-pane" id="tab-lead-lookup">
+                <div class="db">
+                    <div class="db-toolbar ll-toolbar">
+                        <input type="search" id="ll-search" class="ld-search ll-search" placeholder="Email, name or company of anyone you've emailed" autocomplete="off" aria-label="Find a lead">
+                        <span class="db-muted" id="ll-count"></span>
+                    </div>
+                    <div id="ll-results">
+                        <div class="db-card ll-empty db-muted">Search every campaign ever run. You'll see which campaign each person was in, the template they got, every email sent to them (when, from which mailbox, with what subject), their replies and their full history.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tab-pane" id="tab-restarts">
+                <div class="db">
+                    <div class="db-toolbar">
+                        <span class="db-muted">Every time a campaign was restarted from email 1: what has gone out since and who replied.</span>
+                        <button class="btn btn-sm" id="rr-refresh" type="button" style="margin-left:auto">Refresh</button>
+                    </div>
+                    <div class="db-kpis" id="rr-tiles"></div>
+                    <div class="db-card">
+                        <div class="db-card-head"><div><h3>Restarts</h3>
+                            <span class="db-card-sub">Newest first. Replies count people who wrote back after the restart (out-of-office left out). Click a row for that campaign's replies.</span></div></div>
+                        <div class="db-table-wrap"><table class="db-table rr-table" id="rr-table"></table></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: SEND REPORT (emails sent per day / campaign / mailbox) -->
+            <section class="tab-pane" id="tab-send-report">
+                <div class="db">
+                <div class="db-card sr-bar">
+                    <div class="db-toolbar">
+                        <div class="db-range">
+                            <button data-sr-range="0" type="button">Today</button>
+                            <button data-sr-range="1" type="button">Yesterday</button>
+                            <button data-sr-range="7" type="button" class="active">7 days</button>
+                            <button data-sr-range="30" type="button">30 days</button>
+                            <button data-sr-range="90" type="button">90 days</button>
+                        </div>
+                        <select id="sr-campaign" class="form-control sr-pick" aria-label="Campaign"><option value="">All campaigns</option></select>
+                        <input id="sr-mailbox" class="form-control sr-pick" list="sr-mailbox-list" placeholder="All mailboxes" aria-label="Mailbox" autocomplete="off"><datalist id="sr-mailbox-list"></datalist>
+                        <button class="btn btn-sm" id="sr-csv" type="button" style="margin-left:auto">Download CSV</button>
+                    </div>
+                    <details class="ip-more sr-more">
+                        <summary>More filters: exact dates, provider, how days are counted, table grouping</summary>
+                        <div class="sr-grid">
+                            <label>From<input type="date" id="sr-from" class="form-control"></label>
+                            <label>To<input type="date" id="sr-to" class="form-control"></label>
+                            <label>Provider<select id="sr-provider" class="form-control"><option value="">All providers</option></select></label>
+                            <label>Count a day as<select id="sr-mode" class="form-control">
+                                <option value="night" selected>Sending night (6:30 PM - 6:30 PM IST)</option>
+                                <option value="calendar">Calendar date (IST)</option>
+                            </select></label>
+                            <label>Group the table by<select id="sr-group" class="form-control">
+                                <option value="day">Day</option>
+                                <option value="campaign">Campaign</option>
+                                <option value="mailbox" selected>Mailbox</option>
+                                <option value="day,mailbox">Day + mailbox</option>
+                                <option value="day,campaign">Day + campaign</option>
+                                <option value="campaign,mailbox">Campaign + mailbox</option>
+                                <option value="day,campaign,mailbox">Day + campaign + mailbox</option>
+                            </select></label>
+                        </div>
+                        <div class="sr-actions">
+                            <button class="btn btn-primary btn-sm" id="sr-apply" type="button">Apply</button>
+                            <span class="text-muted" id="sr-note" style="font-size:12px;"></span>
+                        </div>
+                    </details>
+                </div>
+                <div class="db-kpis" id="sr-tiles"></div>
+                <div class="db-card" id="sr-chart-card">
+                    <div class="db-card-head">
+                        <div><h3>Emails sent per day</h3><span class="db-card-sub">Click a day to see only that day.</span></div>
+                        <div class="db-legend">
+                            <span><i style="background:var(--db-s1)"></i>First emails</span>
+                            <span><i style="background:var(--db-s2)"></i>Follow-ups</span>
+                        </div>
+                    </div>
+                    <div class="db-chart" id="sr-chart"></div>
+                </div>
+                <div class="leads-table-container glass-card mb-3" id="sr-grid-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+                        <div>
+                            <div class="rc-check-title">Every mailbox, day by day</div>
+                            <div class="text-muted" style="font-size:12px;">Emails each SMTP mailbox sent per day. Hover a cell for the campaigns; click it to see the exact split.</div>
+                        </div>
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <input id="sr-grid-search" class="form-control" placeholder="Find mailbox / provider..." style="width:220px;">
+                            <label class="rc-check-label"><input type="checkbox" id="sr-grid-zero"> Show mailboxes with 0</label>
+                        </div>
+                    </div>
+                    <div class="sr-grid-wrap" id="sr-grid"></div>
+                </div>
+                <div class="leads-table-container glass-card">
+                    <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px;">
+                        <input id="sr-table-search" class="form-control" placeholder="Filter rows: mailbox, campaign, provider, date..." style="max-width:360px;">
+                        <span class="text-muted" id="sr-count" style="font-size:12px;"></span>
+                    </div>
+                    <div style="overflow-x:auto;"><table class="leads-table sr-table" id="sr-table"></table></div>
+                </div>
+                </div>
+            </section>
+
+            <!-- TAB: MAILBOX AVAILABILITY -->
+            <section class="tab-pane" id="tab-mailbox-availability">
+                <div class="glass-card mb-3" style="padding: 16px;">
+                    <p class="text-muted" style="margin: 0;">
+                        Whether each mailbox has room left in today's real-outreach daily cap, and which running campaigns already have first claim on it -- so you can see if it's actually free before adding it to a new campaign, instead of quietly starving whatever's already using it.
+                    </p>
+                    <p class="text-muted" style="margin: 8px 0 0 0;" id="mailbox-unrestricted-note"></p>
+                </div>
+
+                <div class="glass-card mb-3 mbf" id="mb-free-panel"></div>
+
+                <div class="leads-table-container glass-card mb-3">
+                    <h3 style="font-family: var(--font-heading); font-size: 14px; font-weight: 700; color: var(--text-main); margin: 0 0 6px 0;">
+                        Sending Capacity by Health
+                    </h3>
+                    <p class="text-muted" style="margin: 0 0 16px 0;">How many emails you can still send today from mailboxes that are inboxing properly and not tied up in another running campaign. Health comes from the Spam Monitor (inbox-placement test + domain blocklist checks). Click a group to see its mailboxes.</p>
+                    <div id="mailbox-health-summary">
+                        <p class="text-muted">Loading...</p>
+                    </div>
+                </div>
+
+                <div class="leads-table-container glass-card mb-3">
+                    <h3 style="font-family: var(--font-heading); font-size: 14px; font-weight: 700; color: var(--text-main); margin: 0 0 6px 0;">
+                        Mailbox Pools
+                    </h3>
+                    <p class="text-muted" style="margin: 0 0 16px 0;">Mailboxes sharing the exact same set of campaigns, grouped together -- a pool is only free to start a new campaign on once every campaign that reserved it has finished.</p>
+                    <div id="mailbox-pools-list">
+                        <p class="text-muted">Loading...</p>
+                    </div>
+                </div>
+
+                <div class="leads-table-container glass-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <h3 style="font-family: var(--font-heading); font-size: 14px; font-weight: 700; color: var(--text-main); margin: 0;">
+                            Mailboxes
+                        </h3>
+                        <div style="display:flex; gap:8px;">
+                            <button class="btn btn-primary" id="btn-daily-caps" style="padding: 6px 12px; font-size: 12px;" type="button">Set daily limits…</button>
+                            <button class="btn btn-secondary" id="btn-refresh-mailbox-availability" style="padding: 6px 12px; font-size: 12px;">Refresh</button>
+                        </div>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="leads-table" id="mailbox-availability-table">
+                            <thead>
+                                <tr>
+                                    <th>Mailbox</th>
+                                    <th>Active?</th>
+                                    <th>Sent Today</th>
+                                    <th>Daily Cap</th>
+                                    <th>Quota Left Today</th>
+                                    <th title="Only RUNNING campaigns keep a mailbox busy. Paused can resume; stopped / finished campaigns have released it.">Campaigns using it</th>
+                                    <th>Free for a New Campaign?</th>
+                                    <th title="From the Spam Monitor: where this mailbox's test / warmup emails land">Health</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mailbox-availability-tbody">
+                                <tr><td colspan="8" class="text-muted">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: SETTINGS -->
+            <section class="tab-pane" id="tab-settings">
+                <div class="settings-layout">
+                    <!-- Config Left -->
+                    <div class="settings-column glass-card">
+                        <h3>Gemini LLM Integration</h3>
+                        <p class="text-muted">Provide your Gemini API key to activate the intelligent agent matching &
+                            reply analysis engine.</p>
+                        <div class="form-group mb-4">
+                            <label for="settings-api-key">Gemini API Key</label>
+                            <input type="password" id="settings-api-key" class="form-control" autocomplete="new-password" data-lpignore="true" placeholder="AIzaSy...">
+                            <span class="field-hint text-green" id="api-key-configured-status" style="display:none;">✓
+                                Key configured locally.</span>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label for="settings-intent-playbook">Intent signals (for "Intent-based" campaigns)</label>
+                            <textarea id="settings-intent-playbook" class="form-control" rows="8" style="font-size:12.5px;"></textarea>
+                            <small class="text-muted block mt-1">The signals Gemini looks for in each lead's row (hiring, tools named in job ads, forum posts, freelance projects...) and the angle each one opens. Used only by campaigns started in "Intent-based (AI)" mode. Clear it to go back to the built-in list.</small>
+                        </div>
+
+                        <h3>Sequence & Delay Settings</h3>
+                        <p class="text-muted">Control sending throttling limits and simulated time increments.</p>
+                        <div class="form-row mb-3">
+                            <div class="form-group col">
+                                <label for="settings-min-delay">Min Outbox Delay (sec)</label>
+                                <input type="number" id="settings-min-delay" class="form-control" value="5">
+                                <span class="field-hint text-muted">Shortest delay between individual sent emails.</span>
+                            </div>
+                            <div class="form-group col">
+                                <label for="settings-max-delay">Max Outbox Delay (sec)</label>
+                                <input type="number" id="settings-max-delay" class="form-control" value="5">
+                                <span class="field-hint text-muted">Longest delay; a random value between min and max is used per send to avoid a fixed pattern.</span>
+                            </div>
+                            <div class="form-group col">
+                                <label for="settings-limit">Daily Send Limit</label>
+                                <input type="number" id="settings-limit" class="form-control" value="50">
+                                <span class="field-hint text-muted">Max emails sent per 24h.</span>
+                            </div>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label style="display: block; font-weight: 600; margin-bottom: 8px;">Sequence Follow-up Delays (hours)</label>
+                            <div class="form-row" style="display: flex; gap: 12px; margin-bottom: 8px;">
+                                <div class="form-group col" style="flex: 1;">
+                                    <label for="settings-followup-delay-1">Follow-up 1</label>
+                                    <input type="number" step="any" id="settings-followup-delay-1" class="form-control" value="48">
+                                </div>
+                                <div class="form-group col" style="flex: 1;">
+                                    <label for="settings-followup-delay-2">Follow-up 2</label>
+                                    <input type="number" step="any" id="settings-followup-delay-2" class="form-control" value="48">
+                                </div>
+                                <div class="form-group col" style="flex: 1;">
+                                    <label for="settings-followup-delay-3">Follow-up 3</label>
+                                    <input type="number" step="any" id="settings-followup-delay-3" class="form-control" value="48">
+                                </div>
+                            </div>
+                            <span class="field-hint text-muted" style="display:block; margin-top: 4px;">Time before follow-up emails are sent. Default is 48h (2 days) for 1-3-5-7 day warmup sequence. Supports decimals.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="toggle-switch-label">
+                                <input type="checkbox" id="settings-auto-mode">
+                                <span class="toggle-switch-slider"></span>
+                                <strong>Fully Automated Mode</strong>
+                            </label>
+                            <span class="field-hint text-muted block mt-1">If enabled, leads bypass manual review and
+                                send immediately once AI drafts are created. If disabled, leads require approval in
+                                "Leads & ICP" tab.</span>
+                        </div>
+                    </div>
+
+                    <!-- Config Right -->
+                    <div class="settings-column glass-card">
+                        <h3>Sender Signature Settings</h3>
+                        <p class="text-muted">Set what signature replaces the <code>[Sender Name]</code> placeholder in
+                            emails.</p>
+                        <div class="form-row mb-3">
+                            <div class="form-group col">
+                                <label for="settings-sender-name">Sender Name</label>
+                                <input type="text" id="settings-sender-name" class="form-control"
+                                    value="Go4Database Sales Team">
+                            </div>
+                            <div class="form-group col">
+                                <label for="settings-sender-email">Sender Email</label>
+                                <input type="email" id="settings-sender-email" class="form-control"
+                                    placeholder="sales@go4database.com">
+                            </div>
+                        </div>
+                        <div class="form-row mb-3">
+                            <div class="form-group col-4">
+                                <label for="settings-primary-daily-cap">Daily Cap (This Account)</label>
+                                <input type="number" id="settings-primary-daily-cap" class="form-control" min="1"
+                                    value="50">
+                                <span class="field-hint text-muted block mt-1">Max emails/day sent specifically from
+                                    this primary account (separate from the rotation accounts' own caps below, and
+                                    from the overall "Daily Send Limit" across every account combined).</span>
+                            </div>
+                        </div>
+
+                        <h3>Email Integration (SMTP & IMAP)</h3>
+                        <p class="text-muted">Input SMTP & IMAP details to send actual emails and automatically track
+                            replies. Leave credentials blank to run in simulated Mock mode (safe for testing!).</p>
+                        <div class="form-row mb-3">
+                            <div class="form-group col">
+                                <label for="settings-smtp-server">SMTP Server</label>
+                                <input type="text" id="settings-smtp-server" class="form-control"
+                                    value="smtp.gmail.com">
+                            </div>
+                            <div class="form-group col-4">
+                                <label for="settings-smtp-port">Port</label>
+                                <input type="number" id="settings-smtp-port" class="form-control" value="587">
+                            </div>
+                        </div>
+                        <div class="form-row mb-3">
+                            <div class="form-group col">
+                                <label for="settings-imap-server">IMAP Server (Optional)</label>
+                                <input type="text" id="settings-imap-server" class="form-control"
+                                    placeholder="Autodetected (e.g. imap.gmail.com)">
+                            </div>
+                            <div class="form-group col-4">
+                                <label for="settings-imap-port">IMAP Port</label>
+                                <input type="number" id="settings-imap-port" class="form-control" value="993">
+                            </div>
+                        </div>
+                        <div class="form-row mb-3">
+                            <div class="form-group col">
+                                <label for="settings-smtp-user">SMTP / IMAP Username</label>
+                                <input type="text" id="settings-smtp-user" class="form-control" autocomplete="off" name="smtp-user-no-autofill" data-lpignore="true"
+                                    placeholder="your_email@gmail.com">
+                            </div>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label for="settings-smtp-pass">SMTP / IMAP Password (or App Password)</label>
+                            <input type="password" id="settings-smtp-pass" class="form-control" autocomplete="new-password" name="smtp-pass-no-autofill" data-lpignore="true"
+                                placeholder="••••••••••••••••">
+                        </div>
+
+                        <button class="btn btn-primary w-100" id="btn-save-settings">Save All Configuration
+                            Settings</button>
+                    </div>
+                </div>
+
+                <!-- Additional sender accounts now live in the Mailboxes & Tracking tab -->
+                <div class="glass-card mt-3" style="margin-top: 24px;">
+                    <h3>Additional Sender Accounts (For Rotation)</h3>
+                    <p class="text-muted">Rotation mailboxes are managed in <b>Mailboxes &amp; Tracking</b>: grouped by provider
+                        (Google Workspace, Microsoft 365, Zoho, SMTP2GO, SendGrid, Brevo, Mailgun, Amazon SES, other SMTP), with
+                        send / receive / tracking tests and delivery tracking.</p>
+                    <button class="btn btn-secondary" type="button" onclick="document.getElementById('nav-mailboxes').click()">Open Mailboxes &amp; Tracking</button>
+                </div>
+
+                <!-- Warm-up Strategy Settings -->
+                <div class="glass-card mt-3" style="margin-top: 24px;">
+                    <h3>Warm-up Strategy Settings</h3>
+                    <p class="text-muted mb-4">Configure the 14-day warmup schedule and total email limit per mailbox to safely build reputation.</p>
+                    
+                    <div class="form-row mb-3" style="display: flex; gap: 16px;">
+                        <div class="form-group col" style="flex: 1;">
+                            <label for="settings-warmup-total-cap">Total Warm-up Email Cap per Mailbox</label>
+                            <input type="number" id="settings-warmup-total-cap" class="form-control" value="50">
+                            <span class="field-hint text-muted">The hard limit of total emails sent from a mailbox before it stops mailing. Default is 50.</span>
+                        </div>
+                        <div class="form-group col" style="flex: 1; margin-top: 20px;">
+                            <label class="toggle-switch-label">
+                                <input type="checkbox" id="settings-allow-duplicate-leads" checked>
+                                <span class="toggle-switch-slider"></span>
+                                <strong>Allow Duplicate Lead Emails</strong>
+                            </label>
+                            <span class="field-hint text-muted">Allows multiple campaigns to target the same lead email (essential for warmup sequences).</span>
+                        </div>
+                        <div class="form-group col" style="flex: 1; margin-top: 20px;">
+                            <label class="toggle-switch-label">
+                                <input type="checkbox" id="settings-pause-on-warmup-complete">
+                                <span class="toggle-switch-slider"></span>
+                                <strong>Pause on Warm-up Complete</strong>
+                            </label>
+                            <span class="field-hint text-muted">Pauses outreach automatically once the mailbox finishes its warmup phase. Turn off to continue regular outreach.</span>
+                        </div>
+                    </div>
+                    
+                    <div id="mql-autoreply-section">
+                    <h4 class="mt-3 mb-2" style="margin-top: 16px; font-weight: 600;">Auto-reply to interested leads</h4>
+                    <p class="field-hint text-muted">When a reply is classified as interested (or asking for a sample), this answer goes back at once, in the same email thread, from the mailbox that emailed them. Once per lead.</p>
+                    <div class="form-row">
+                        <div class="form-group col" style="flex: 1;">
+                            <label class="toggle-switch-label">
+                                <input type="checkbox" id="settings-mql-autoreply-enabled">
+                                <span class="toggle-switch-slider"></span>
+                                <strong>Send the auto-reply</strong>
+                            </label>
+                        </div>
+                        <div class="form-group col" style="flex: 2;">
+                            <label for="settings-mql-autoreply-cc">CC (comma-separated)</label>
+                            <input type="text" id="settings-mql-autoreply-cc" class="form-control" placeholder="anna@go4database.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-mql-autoreply-text">The message</label>
+                        <textarea id="settings-mql-autoreply-text" class="form-control" rows="6"></textarea>
+                        <span class="field-hint text-muted">The signature-free text as it is sent. A blank line starts a new paragraph.</span>
+                    </div>
+                    <h4 class="mt-3 mb-2" style="margin-top: 16px; font-weight: 600;">Auto-reply to leads to nurture</h4>
+                    <p class="field-hint text-muted">When a reply asks to know more or to be contacted later ("tell me more", "send details", "maybe later"), the lead goes to Nurture and gets this answer at once, in the same thread, from the mailbox that emailed them, with the CC above (your salesperson). Once per lead.</p>
+                    <div class="form-group">
+                        <label class="toggle-switch-label">
+                            <input type="checkbox" id="settings-nurture-autoreply-enabled">
+                            <span class="toggle-switch-slider"></span>
+                            <strong>Send the nurture auto-reply</strong>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-nurture-autoreply-text">The message</label>
+                        <textarea id="settings-nurture-autoreply-text" class="form-control" rows="5"></textarea>
+                    </div>
+                    </div>
+
+                    <div id="sales-handoff-section">
+                    <h4 class="mt-3 mb-2" style="margin-top: 16px; font-weight: 600;">Hand interested leads to the Sales Agent</h4>
+                    <p class="field-hint text-muted">When a reply is classified as interested (or asking for a sample), the lead is passed to the Full-Cycle Sales Agent, which continues the same email conversation from the same mailbox. This agent then stops replying to that lead. Leave off on any copy that isn't connected to a Sales Agent.</p>
+                    <div class="form-row">
+                        <div class="form-group col" style="flex: 1;">
+                            <label class="toggle-switch-label">
+                                <input type="checkbox" id="settings-sales-handoff-enabled">
+                                <span class="toggle-switch-slider"></span>
+                                <strong>Hand off interested leads</strong>
+                            </label>
+                        </div>
+                        <div class="form-group col" style="flex: 2;">
+                            <label for="settings-sales-handoff-url">Sales Agent hand-off address</label>
+                            <input type="text" id="settings-sales-handoff-url" class="form-control" placeholder="http://127.0.0.1:5004/api/leads/intake">
+                        </div>
+                        <div class="form-group col" style="flex: 1;">
+                            <label for="settings-sales-handoff-secret">Shared secret</label>
+                            <input type="password" id="settings-sales-handoff-secret" class="form-control" autocomplete="new-password" data-lpignore="true" placeholder="same as in the Sales Agent">
+                        </div>
+                    </div>
+                    </div>
+
+                    <h4 class="mt-3 mb-2" style="margin-top: 16px; font-weight: 600;">Daily Warmup Send Limits (14-Day Schedule)</h4>
+                    <div class="leads-table-container" style="max-height: 400px; overflow-y: auto;">
+                        <table class="leads-table" style="max-width: 600px;">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50%;">Warmup Day</th>
+                                    <th style="width: 50%;">Emails per Mailbox</th>
+                                </tr>
+                            </thead>
+                            <tbody id="warmup-schedule-tbody">
+                                <!-- Rendered dynamically via app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sales Team & Role Management -->
+                <div class="glass-card mt-3" id="settings-role-management" style="margin-top: 24px; display: none;">
+                    <h3>Sales Team & Role Management</h3>
+                    <p class="text-muted mb-4">Manage your sales representatives, administrators, and their access
+                        privileges.</p>
+
+                    <div class="leads-table-container mb-4">
+                        <table class="leads-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="team-members-tbody">
+                                <!-- Rendered dynamically via app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="mt-3" style="margin-top: 24px;">Add New Team Member</h3>
+                    <p class="text-muted">Create a new user account with specific access roles.</p>
+                    <form id="form-add-team-member" onsubmit="event.preventDefault();"
+                        style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px;">
+                        <div class="form-row mb-3">
+                            <div class="form-group col">
+                                <label for="team-name">Full Name</label>
+                                <input type="text" id="team-name" class="form-control" placeholder="e.g. Sarah Connor">
+                            </div>
+                            <div class="form-group col">
+                                <label for="team-email">Email Address</label>
+                                <input type="email" id="team-email" class="form-control"
+                                    placeholder="sarah@example.com">
+                            </div>
+                            <div class="form-group col">
+                                <label for="team-password">Password</label>
+                                <input type="password" id="team-password" class="form-control" autocomplete="new-password" data-lpignore="true" placeholder="••••••••">
+                            </div>
+                            <div class="form-group col">
+                                <label for="team-role">Role</label>
+                                <select id="team-role" class="form-control">
+                                    <option value="Sales Rep">Sales Rep</option>
+                                    <option value="Admin">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label style="display: block; font-weight: 600; margin-bottom: 8px;">Panel Permissions (Tabs Visibility)</label>
+                            <div class="permissions-grid">
+                                <label class="permissions-grid-item">
+                                    <input type="checkbox" name="team-permissions" value="sessions" checked> Sessions (Campaigns)
+                                </label>
+                                <label class="permissions-grid-item">
+                                    <input type="checkbox" name="team-permissions" value="overview" checked> Dashboard (Overview)
+                                </label>
+                                <label class="permissions-grid-item">
+                                    <input type="checkbox" name="team-permissions" value="import" checked> Import Leads (Import)
+                                </label>
+                                <label class="permissions-grid-item">
+                                    <input type="checkbox" name="team-permissions" value="inbox"> Inbox (real mailbox viewer)
+                                </label>
+                                <label class="permissions-grid-item">
+                                    <input type="checkbox" name="team-permissions" value="leads" checked> Prospects (Leads)
+                                </label>
+                                <label class="permissions-grid-item">
+                                    <input type="checkbox" name="team-permissions" value="hot-leads" checked> AI Recommended Leads
+                                </label>
+                                <label class="permissions-grid-item">
+                                    <input type="checkbox" name="team-permissions" value="replies" checked> Reply Inbox (Replies)
+                                </label>
+                                <label class="permissions-grid-item">
+                                    <input type="checkbox" name="team-permissions" value="agent-training" checked> SDR Persona Training
+                                </label>
+                                <label class="permissions-grid-item">
+                                    <input type="checkbox" name="team-permissions" value="hyper-agent" checked> Hyper Personalized SDR Agent
+                                </label>
+                                <label class="permissions-grid-item">
+                                    <input type="checkbox" name="team-permissions" value="email-preview" checked> Email Sequence Previews
+                                </label>
+                                <label class="permissions-grid-item">
+                                    <input type="checkbox" name="team-permissions" value="warmup" checked> Warmup Tracker (Warmup)
+                                </label>
+                                <label class="permissions-grid-item">
+                                    <input type="checkbox" name="team-permissions" value="settings" checked> Settings & Accounts (Settings)
+                                </label>
+                            </div>
+                        </div>
+                        <div style="text-align: left;">
+                            <button class="btn btn-primary" id="btn-add-team-member" type="button">Add Team Member</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- TAB: WARMUP MODE -->
+            <section class="tab-pane" id="tab-warmup">
+                <div class="glass-card mb-3 wn-hero">
+                    <div class="wn-hero-left">
+                        <label class="toggle-switch-label wn-master">
+                            <input type="checkbox" id="wn-master">
+                            <span class="toggle-switch-slider"></span>
+                            <strong id="wn-master-label">Warmup is OFF</strong>
+                        </label>
+                        <p class="text-muted" style="margin:6px 0 0;font-size:12px;max-width:720px;">
+                            Your mailboxes email each other with natural, non-sales messages, a little more every day.
+                            The receiving mailbox behaves like a person: it pulls them out of Spam at once, opens them a while later,
+                            marks some important, sometimes replies, then files them into a <b>Warmup</b> folder or archives them.
+                            Each inbox is checked on its own rhythm (every 10-45 minutes, not at night). Where each mailbox's emails
+                            land gives its <b>health score</b>.</p>
+                        <p class="text-muted" id="wn-status-line" style="margin:4px 0 0;font-size:12px;"></p>
+                    </div>
+                    <div class="wn-hero-actions">
+                        <button class="btn btn-secondary btn-sm" id="btn-wn-check-all" type="button">Check health of all mailboxes</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-wn-engage" type="button">Run engagement now</button>
+                    </div>
+                </div>
+                <div class="mbx-stats wn-tiles mb-3" id="wn-tiles"></div>
+                <div class="glass-card mb-3" id="wn-check-banner" style="display:none;"></div>
+                <!-- Inbox test: every mailbox -> the owner's outside test inboxes (backend/inbox_test.py) -->
+                <div class="glass-card mb-3" id="it-card">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <h3 style="margin:0;">Inbox test (outside inboxes)</h3>
+                        <span class="text-muted" id="it-status" style="font-size:12px;"></span>
+                        <span style="flex:1"></span>
+                        <label class="btn btn-secondary btn-sm" style="margin:0;cursor:pointer;">⬆ Upload Excel / CSV
+                            <input type="file" id="it-file" accept=".xlsx,.xlsm,.csv,.txt" style="display:none;"></label>
+                        <button class="btn btn-primary btn-sm" id="btn-it-run" type="button">▶ Send test from all mailboxes</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-it-stop" type="button" style="display:none;">Stop</button>
+                    </div>
+                    <p class="text-muted" style="font-size:12px;margin:6px 0 10px;max-width:900px;">
+                        The warmup health only shows how your own mailboxes treat each other. Here every mailbox sends one email to each
+                        <b>outside</b> inbox you add (a personal Gmail, Yahoo, Outlook… that is not yours), exactly like a campaign email,
+                        and you see where each one landed. Upload an Excel / CSV: <b>Email</b> in the first column, and optionally the
+                        inbox's <b>app password</b> in the second. With an app password the agent finds each email itself and
+                        <b>moves any it finds in Spam back to the inbox ("Not spam")</b>, marked read and important. Without one, you
+                        look yourself and mark the result here.</p>
+                    <div id="it-seeds"></div>
+                    <details id="it-options" style="margin-top:10px;">
+                        <summary style="cursor:pointer;font-size:13px;font-weight:600;">Options: which mailboxes, what email</summary>
+                        <div id="it-options-body" style="margin-top:8px;"></div>
+                    </details>
+                    <div id="it-progress" style="margin-top:10px;"></div>
+                    <div id="it-report" style="margin-top:10px;"></div>
+                </div>
+                <div class="glass-card mb-3">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <h3 style="margin:0;">Mailboxes</h3>
+                        <span style="flex:1"></span>
+                        <button class="btn btn-secondary btn-sm" data-wn-bulk="enable" type="button">Enable all Google + Zoho</button>
+                        <button class="btn btn-secondary btn-sm" data-wn-bulk="disable" type="button">Disable all</button>
+                    </div>
+                    <div id="wn-sections" style="margin-top:10px;"></div>
+                </div>
+                <div class="glass-card mb-3" id="wn-detail" style="display:none;"></div>
+                <div class="glass-card">
+                    <h3>Warmup settings</h3>
+                    <div class="mbx-grid">
+                        <div><label>Send between (start)</label><input id="wn-window-start" class="form-control" placeholder="07:00"></div>
+                        <div><label>Send between (end)</label><input id="wn-window-end" class="form-control" placeholder="22:00"></div>
+                        <div><label>Timezone</label><input id="wn-timezone" class="form-control" placeholder="Asia/Kolkata"></div>
+                        <div><label>Weekend volume</label><select id="wn-weekend" class="form-control">
+                            <option value="1">Same as weekdays</option><option value="0.5">Half</option><option value="0">No warmup on weekends</option></select></div>
+                    </div>
+                    <div id="wn-pool-settings" style="display:none;margin-top:14px">
+                        <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="wn-pool-on"> Join the shared warmup pool</label>
+                        <p class="text-muted" style="font-size:12px;margin:4px 0 8px">Your mailboxes also warm up with healthy mailboxes of other companies on the platform. Your passwords never leave this account.
+                            A mailbox needs SPF and DKIM on its domain to join; one whose warmup lands in spam too often is taken out automatically.</p>
+                        <label for="wn-pool-share" style="font-size:12px">Share of new warmup conversations that go to the pool</label>
+                        <select id="wn-pool-share" class="form-control" style="max-width:220px"><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option></select>
+                        <p class="text-muted" id="wn-pool-status" style="font-size:12px;margin:6px 0 0"></p>
+                    </div>
+                    <p class="text-muted" style="font-size:12px;margin:10px 0 0;">Warmup emails carry no tag or label: the agent recognises
+                        them by their email ID, so they look like ordinary mail. Don't create filters that delete mail between your own mailboxes.<b id="wn-tag" hidden></b></p>
+                    <div style="margin-top:14px;">
+                        <label><b>Outside test inboxes</b> - for the health check</label>
+                        <p class="text-muted" style="font-size:12px;margin:2px 0 6px;">Our own mailboxes trust each other, so a test sent only to them always looks fine.
+                            Add 1-3 addresses that are <b>not ours</b> (a personal Gmail, Yahoo...) with an <b>app password</b>; the check then shows where a stranger's copy lands.
+                            One per line: <code>email | app password</code> (Outlook.com can't be read this way). Leave the password out to keep the saved one.</p>
+                        <textarea id="wn-seeds" class="form-control" rows="3" placeholder="myname.test@gmail.com | abcd efgh ijkl mnop&#10;mytest@yahoo.com | app password" style="font-family:monospace;font-size:12.5px;"></textarea>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" id="btn-wn-save-settings" type="button" style="margin-top:10px;">Save settings</button>
+                    <span class="text-muted" id="wn-settings-msg" style="font-size:12px;margin-left:8px;"></span>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="app.js?v=108"></script>
+<div class="rc-toasts" id="rc-toasts"></div>
+</body>
+
+</html>
