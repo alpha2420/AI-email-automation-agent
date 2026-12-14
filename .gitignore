@@ -1,0 +1,40 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+token*.json
+
+# One-off script with real mailbox passwords written into it
+backend/update_zoho_mailboxes.py
+
+# Databases and saved state (leads, replies, users, mailbox passwords)
+db/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+campaign_state.json
+campaign_state.json.bak
+
+# Lead lists, password lists and exports
+*.csv
+*.xls
+*.xlsx
+
+# Created empty when the app starts inside backend/
+backend/static/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs, editors, macOS
+*.log
+.DS_Store
+.idea/
+.vscode/
