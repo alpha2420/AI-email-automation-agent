@@ -152,9 +152,9 @@ code expects:
   `X-Forwarded-Host`, then register the redirect address shown in the dashboard.
 - **Frontend location:** if `frontend/` does not exist, the app looks for `public_html/`.
 - **Check the unsubscribe address.** Unsubscribe links use the saved setting
-  `public_base_url`, or `https://go4database.in` if it is empty. `URL_PREFIX` is not
-  added for you, so the setting must include the subpath if you use one. There is no
-  field for it in the dashboard; save it through `POST /api/settings`.
+  `public_base_url`, then `oauth_public_base`, then `https://go4database.in`.
+  `URL_PREFIX` is added automatically. If you host the app on another domain, set
+  `public_base_url` through `POST /api/settings`; the dashboard has no field for it.
 - **Put `DATA_DIR` on persistent storage**, outside the code folder.
 
 ## Maintenance scripts

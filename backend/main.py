@@ -388,6 +388,13 @@ def unsubscribe_secret() -> str:
     return secret
 
 
+def _unsubscribe_base(settings: dict) -> str:
+    """Public address of this app for unsubscribe links, including the subpath it is served
+    under (URL_PREFIX). Without the subpath the link opens another site on the same domain."""
+    base = (settings.get("public_base_url") or settings.get("oauth_public_base") or "https://go4database.in").strip().rstrip("/")
+    return base if base.endswith(URL_PREFIX) else base + URL_PREFIX
+
+
 def send_campaign_email(account: dict, lead: dict, campaign_id: str, subject: str, body: str, include_logo: bool = True) -> bool:
     """Every campaign email (first one and follow-ups) goes through here (2026-11-24):
     no email to a domain without a mail server (it would only bounce), the subject
@@ -402,8 +409,7 @@ def send_campaign_email(account: dict, lead: dict, campaign_id: str, subject: st
     if repaired:
         lead_manager.add_log("INFO", f"Subject tidied before sending to {lead.get('email')}: '{subject}'", lead.get("id"), campaign_id)
     body = deliverability.personal_greeting(body, lead.get("name"))
-    base = (settings.get("public_base_url") or "https://go4database.in").rstrip("/")
-    url = f"{base}/api/u/{deliverability.unsub_token(unsubscribe_secret(), lead.get('id') or '', campaign_id or '')}"
+    url = f"{_unsubscribe_base(settings)}/api/u/{deliverability.unsub_token(unsubscribe_secret(), lead.get('id') or '', campaign_id or '')}"
     reply_address = account.get("reply_to") or account.get("sender_email") or account.get("smtp_user")
     headers = deliverability.list_unsubscribe_headers(reply_address, url)
     plain = settings.get("plain_text_emails", True) is not False
