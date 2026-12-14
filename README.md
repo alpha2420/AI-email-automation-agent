@@ -196,6 +196,10 @@ static/                 Logo used in emails
 
 ## Troubleshooting
 
+For mailbox logins, DNS records and common mail errors, see the
+[mailbox setup guide](frontend/help/mailbox-setup-guide.pdf), also linked from the
+Mailboxes page.
+
 | Problem | What to check |
 |---|---|
 | Do not know the admin password | On first start, look for the `[SECURITY] Empty database` line in the log |
@@ -206,7 +210,6 @@ static/                 Logo used in emails
 | "No leads with valid email addresses found." | Check the email column name and its values |
 | Microsoft 365 login fails | Follow [microsoft_365_smtp_setup.md](microsoft_365_smtp_setup.md) |
 | Zoho replies are not found | If IMAP is off for the organisation, connect the mailbox to the Zoho Mail API |
-| "Setup help (PDF)" link shows a 404 | Known: `frontend/help/mailbox-setup-guide.pdf` is not in the project |
 
 ## Tests
 
